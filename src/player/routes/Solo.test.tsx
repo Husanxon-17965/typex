@@ -71,7 +71,8 @@ describe('Solo typing', () => {
       fireEvent.keyDown(window, { key: 'Backspace' });
     });
     expect(document.querySelector('.rt-wrong')).toBeNull();
-    expect(screen.queryByText(/clock starts/i)).toBeNull();
+    // the start hint is gone (look at the hint only: race texts can contain the same words)
+    expect(document.querySelector('.solo-play__hint')).toBeNull();
   });
 
   it('Tab restarts with a new text, Esc goes back to setup', () => {
