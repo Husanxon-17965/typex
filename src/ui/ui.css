@@ -676,3 +676,12 @@ button.back-pill {
 .stage--phone .display {
   font-size: clamp(44px, 13vw, 60px);
 }
+
+/* phones: the sound toggles sit at the bottom of the page (in the Stage's bottom padding) instead of
+   floating over the content while it scrolls */
+#root:has(> .stage-viewport--phone) {
+  position: relative;
+}
+#root:has(> .stage-viewport--phone) > .mute-btn {
+  position: absolute;
+}
