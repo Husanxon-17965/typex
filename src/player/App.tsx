@@ -10,6 +10,8 @@ import { SoloSetup } from './routes/SoloSetup';
 // Online screens load Firebase in their own chunk, so solo never downloads or starts it.
 const OnlineGate = lazy(() => import('./components/OnlineGate').then((m) => ({ default: m.OnlineGate })));
 const NetCheck = lazy(() => import('./routes/NetCheck').then((m) => ({ default: m.NetCheck })));
+const Friend = lazy(() => import('./routes/Friend').then((m) => ({ default: m.Friend })));
+const Room = lazy(() => import('./routes/Room').then((m) => ({ default: m.Room })));
 
 export function PlayerRoutes() {
   return (
@@ -27,8 +29,8 @@ export function PlayerRoutes() {
           </Suspense>
         }
       >
-        <Route path="/friend" element={<ComingSoon title="Friend match" phase={4} />} />
-        <Route path="/room/:code" element={<ComingSoon title="Friend room" phase={4} />} />
+        <Route path="/friend" element={<Friend />} />
+        <Route path="/room/:code" element={<Room />} />
         <Route path="/station" element={<ComingSoon title="Cup station" phase={5} />} />
         <Route path="/net" element={<NetCheck />} />
       </Route>

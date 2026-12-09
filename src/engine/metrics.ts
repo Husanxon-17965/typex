@@ -12,7 +12,7 @@ export interface RaceStats {
   /** 0–100 */
   acc: number;
   score: number;
-  /** correct characters (= correct keystrokes with stop-on-error) */
+  /** characters that are right at the end (wpm counts these) */
   correct: number;
   /** wrong keystrokes */
   wrong: number;
@@ -44,22 +44,30 @@ export function scoreFrom(wpm: number, acc: number): number {
   return Math.round((wpm * acc) / 100);
 }
 
-/** Per-second speeds. A trailing partial second shorter than 0.5 s is dropped (too noisy). */
-export function speedSamples(strokes: ReadonlyArray<Stroke>, elapsedMs: number): SpeedSample[] {
+/**
+ * Per-second speeds. A trailing partial second shorter than 0.5 s is dropped (too noisy).
+ * `correctTimes` (sorted ms) are the times of the characters that are right at the end; without
+ * them the right key presses are used.
+ */
+export function speedSamples(
+  strokes: ReadonlyArray<Stroke>,
+  elapsedMs: number,
+  correctTimes?: ReadonlyArray<number>,
+): SpeedSample[] {
   const out: SpeedSample[] = [];
   if (elapsedMs <= 0) return out;
+  const goodTimes = correctTimes ?? strokes.filter((s) => s.ok).map((s) => s.t);
   const seconds = Math.ceil(elapsedMs / 1000);
   let si = 0;
-  let correctSoFar = 0;
+  let ci = 0;
   for (let i = 1; i <= seconds; i++) {
     const start = (i - 1) * 1000;
     const end = Math.min(i * 1000, elapsedMs);
     let keysIn = 0;
-    // strokes are sorted by time: everything not yet counted up to `end` falls in this window
-    for (let s = strokes[si]; s !== undefined && s.t <= end; s = strokes[++si]) {
-      keysIn++;
-      if (s.ok) correctSoFar++;
-    }
+    // both lists are sorted by time: everything not yet counted up to `end` falls in this window
+    for (let s = strokes[si]; s !== undefined && s.t <= end; s = strokes[++si]) keysIn++;
+    while (ci < goodTimes.length && (goodTimes[ci] ?? Infinity) <= end) ci++;
+    const correctSoFar = ci;
     const len = end - start;
     if (len < 500 && i > 1) continue;
     out.push({ t: end / 1000, wpm: wpmFrom(correctSoFar, end), raw: wpmFrom(keysIn, len) });
@@ -77,20 +85,27 @@ export function consistencyFrom(raws: ReadonlyArray<number>): number {
   return Math.min(100, Math.max(0, 100 - cov * 100));
 }
 
-export function computeStats(strokes: ReadonlyArray<Stroke>, elapsedMs: number, finished: boolean): RaceStats {
-  let correct = 0;
-  for (const s of strokes) if (s.ok) correct++;
+/** `correctChars`: characters right at the end (defaults to the right key presses). */
+export function computeStats(
+  strokes: ReadonlyArray<Stroke>,
+  elapsedMs: number,
+  finished: boolean,
+  correctChars?: number,
+): RaceStats {
+  let goodKeys = 0;
+  for (const s of strokes) if (s.ok) goodKeys++;
+  const correct = correctChars ?? goodKeys;
   const keys = strokes.length;
   const wpm = wpmFrom(correct, elapsedMs);
   const raw = wpmFrom(keys, elapsedMs);
-  const acc = accuracyFrom(correct, keys);
+  const acc = accuracyFrom(goodKeys, keys);
   return {
     wpm,
     raw,
     acc,
     score: scoreFrom(wpm, acc),
     correct,
-    wrong: keys - correct,
+    wrong: keys - goodKeys,
     keys,
     elapsedMs,
     consistency: consistencyFrom(speedSamples(strokes, elapsedMs).map((s) => s.raw)),

@@ -3,11 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { generateText } from '../../content/generator';
 import { randomSeed } from '../../content/rng';
 import { ghostPosition } from '../../engine/ghost';
-import { typedChar } from '../../engine/keys';
 import { TypingSession, type LiveStats } from '../../engine/typing';
 import { loadBest, loadSoloSettings, settingsKey, type SoloSettings } from '../../lib/soloStore';
 import { Chip, Kbd, Logo, Stage, cx } from '../../ui';
 import { RaceText, type OtherCaret, type RaceTextHandle } from '../components/RaceText';
+import { useTypingKeys } from '../components/useTypingKeys';
 import { DIFFICULTY_LABEL } from '../solo/labels';
 import { finishSoloRun, saveLastResult } from '../solo/soloResult';
 import './SoloPlay.css';
@@ -72,31 +72,14 @@ export function SoloPlay() {
   }, [settings]);
 
   // keyboard
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Tab') {
-        e.preventDefault();
-        restart();
-        return;
-      }
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        navigate('/solo');
-        return;
-      }
-      const ch = typedChar({
-        key: e.key,
-        ctrlKey: e.ctrlKey,
-        altKey: e.altKey,
-        metaKey: e.metaKey,
-        isComposing: e.isComposing,
-        altGraph: e.getModifierState?.('AltGraph') ?? false,
-      });
-      if (ch === null || finished.current) return;
-      e.preventDefault();
+  useTypingKeys({
+    onTab: restart,
+    onEscape: () => navigate('/solo'),
+    onChar: (ch) => {
+      if (finished.current) return;
       const t = performance.now();
       const r = session.press(ch, t);
-      if (r === 'wrong') {
+      if (r === 'blocked') {
         setErrorAt(t);
         textRef.current?.shake();
       } else if (r !== 'ignored') {
@@ -106,19 +89,19 @@ export function SoloPlay() {
         finish();
         return;
       }
-      refreshHud(t, !session.started || session.strokes.length === 1);
+      refreshHud(t, session.strokes.length === 1);
       rerender();
-    };
-    const block = (e: Event) => e.preventDefault();
-    window.addEventListener('keydown', onKey);
-    window.addEventListener('paste', block);
-    window.addEventListener('drop', block);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      window.removeEventListener('paste', block);
-      window.removeEventListener('drop', block);
-    };
-  }, [session, restart, finish, navigate, refreshHud]);
+    },
+    onBackspace: (word) => {
+      if (finished.current) return;
+      const t = performance.now();
+      if (session.backspace(t, word)) {
+        setErrorAt(null);
+        refreshHud(t);
+        rerender();
+      }
+    },
+  });
 
   // clock: 10 ticks/s while running (timer bar, ghost caret), HUD every 250 ms
   const started = session.started;
@@ -220,6 +203,7 @@ export function SoloPlay() {
           ref={textRef}
           text={session.text}
           pos={session.pos}
+          wrong={session.wrongPositions()}
           error={errorAt !== null}
           idle={!started}
           others={others}
@@ -251,7 +235,7 @@ export function SoloPlay() {
         )}
         <span>
           <span className="legend-x">x</span>
-          wrong key: fix it to move on
+          wrong letter: <Kbd>Backspace</Kbd> to fix it, or keep going
         </span>
       </div>
 

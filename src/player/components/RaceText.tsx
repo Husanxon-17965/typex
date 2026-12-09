@@ -15,15 +15,19 @@ export interface OtherCaret {
 
 interface RaceTextProps {
   text: string;
-  /** your cursor (characters typed correctly) */
+  /** your cursor (characters typed so far, right or wrong) */
   pos: number;
-  /** current character flashes red (wrong key) */
+  /** positions before the cursor that were typed wrong (shown red), ascending */
+  wrong?: ReadonlyArray<number>;
+  /** current character flashes red (a letter typed where a space belongs) */
   error?: boolean;
   /** caret blinks while waiting for the first key */
   idle?: boolean;
   others?: ReadonlyArray<OtherCaret>;
   /** visible lines (design: 4 × 64px) */
   lines?: number;
+  /** false for spectators: no own caret, nothing typed */
+  showMe?: boolean;
 }
 
 export interface RaceTextHandle {
@@ -44,7 +48,7 @@ interface Mark {
  * Inline spans wrap exactly like plain text, so splitting never moves a line break.
  */
 export const RaceText = forwardRef<RaceTextHandle, RaceTextProps>(function RaceText(
-  { text, pos, error, idle, others = [], lines = 4 },
+  { text, pos, wrong = [], error, idle, others = [], lines = 4, showMe = true },
   ref,
 ) {
   const boxRef = useRef<HTMLParagraphElement>(null);
@@ -90,12 +94,19 @@ export const RaceText = forwardRef<RaceTextHandle, RaceTextProps>(function RaceT
     }
     return m;
   };
-  const myPos = clampPos(pos);
-  markAt(myPos).me = true;
+  const myPos = showMe ? clampPos(pos) : 0;
+  if (showMe) markAt(myPos).me = true;
   for (const o of others) markAt(clampPos(o.pos)).carets.push(o);
 
   const cuts = new Set<number>([0, len, ...marks.keys()]);
-  if (myPos < len) cuts.add(myPos + 1);
+  if (showMe && myPos < len) cuts.add(myPos + 1);
+  const wrongSet = new Set<number>();
+  for (const w of wrong) {
+    if (w >= myPos) continue;
+    wrongSet.add(w);
+    cuts.add(w);
+    cuts.add(w + 1);
+  }
   const sorted = [...cuts].sort((a, b) => a - b);
 
   const caretsAt = (at: number): ReactNode => {
@@ -118,7 +129,16 @@ export const RaceText = forwardRef<RaceTextHandle, RaceTextProps>(function RaceT
     const a = sorted[i] ?? 0;
     const b = sorted[i + 1] ?? 0;
     if (b <= a) continue;
-    const cls = b <= myPos ? 'rt-typed' : a === myPos ? (error ? 'rt-current rt-err' : 'rt-current') : 'rt-next';
+    const cls =
+      b <= myPos
+        ? wrongSet.has(a)
+          ? 'rt-typed rt-wrong'
+          : 'rt-typed'
+        : a === myPos && showMe
+          ? error
+            ? 'rt-current rt-err'
+            : 'rt-current'
+          : 'rt-next';
     const seg = text.slice(a, b);
     if (marks.has(a)) {
       // wrap the first character so the caret sits right before it (also across line breaks)

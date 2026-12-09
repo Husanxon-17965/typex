@@ -40,7 +40,7 @@ export function finishSoloRun(session: TypingSession, now: number, settings: Sol
   return {
     settings,
     stats,
-    samples: speedSamples(session.strokes, stats.elapsedMs),
+    samples: speedSamples(session.strokes, stats.elapsedMs, session.correctTimes),
     errors: errorTimes(session.strokes),
     slowest: averages.slice(0, 5),
     heat: heatLevels(averages),

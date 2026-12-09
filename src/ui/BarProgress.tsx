@@ -1,6 +1,6 @@
 import { cx } from './cx';
 
-export type BarTone = 'cyan' | 'purple' | 'teal';
+export type BarTone = 'cyan' | 'purple' | 'teal' | 'ice';
 
 interface BarProgressProps {
   /** 0..1 */

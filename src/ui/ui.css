@@ -347,6 +347,9 @@
 .bars__fill--teal {
   background: repeating-linear-gradient(90deg, var(--teal) 0 6px, transparent 6px 10px);
 }
+.bars__fill--ice {
+  background: repeating-linear-gradient(90deg, var(--ice) 0 6px, transparent 6px 10px);
+}
 
 /* ---------- Segmented ---------- */
 .seg {
@@ -548,6 +551,12 @@
   border-radius: var(--r-pill);
   color: var(--text-2);
   font-size: 15px;
+}
+button.back-pill {
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
 }
 .back-pill:hover {
   color: var(--text);

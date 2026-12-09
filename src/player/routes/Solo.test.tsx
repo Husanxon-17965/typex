@@ -47,7 +47,7 @@ describe('Solo typing', () => {
     return (document.querySelector('.rt')?.textContent ?? '').replace(/​/g, '');
   }
 
-  it('correct keys advance, a wrong key does not', () => {
+  it('correct keys advance; a wrong letter turns red and Backspace fixes it', () => {
     renderAt('/solo/play');
     const text = currentText();
     expect(text.length).toBeGreaterThan(500);
@@ -55,11 +55,22 @@ describe('Solo typing', () => {
       fireEvent.keyDown(window, { key: text[0] });
     });
     expect(document.querySelector('.rt-typed')?.textContent).toBe(text[0]);
+    // get to a letter (a one-letter first word puts a space next), then type it wrong
+    let p = 1;
+    if (text[1] === ' ') {
+      act(() => {
+        fireEvent.keyDown(window, { key: ' ' });
+      });
+      p = 2;
+    }
     act(() => {
-      fireEvent.keyDown(window, { key: text[1] === '~' ? '^' : '~' });
+      fireEvent.keyDown(window, { key: text[p] === '~' ? '^' : '~' });
     });
-    expect(document.querySelector('.rt-typed')?.textContent).toBe(text[0]);
-    expect(document.querySelector('.rt-err')).not.toBeNull();
+    expect(document.querySelector('.rt-wrong')?.textContent).toBe(text[p]);
+    act(() => {
+      fireEvent.keyDown(window, { key: 'Backspace' });
+    });
+    expect(document.querySelector('.rt-wrong')).toBeNull();
     expect(screen.queryByText(/clock starts/i)).toBeNull();
   });
 

@@ -20,6 +20,11 @@
 .rt-typed {
   color: var(--text);
 }
+.rt-wrong {
+  color: var(--alert-text);
+  text-decoration: underline 2px rgba(255, 77, 109, 0.7);
+  text-underline-offset: 8px;
+}
 .rt-next {
   color: var(--upcoming);
 }

@@ -13,7 +13,7 @@ Tick items as they are finished (`- [x]`). Claude: update this file at the end o
 - [x] Home screen (01) matches the design
 
 ## Phase 2 – Engine + Solo
-- [x] Typing engine (stop-on-error, normalisation, metrics, per-key timing) + tests
+- [x] Typing engine (normalisation, metrics, per-key timing) + tests
 - [x] Text generator (seeded, easy/average/hard, EN/UZ) + tests
 - [x] Solo setup (02), typing (03), result (04), ranks, ghost caret, localStorage
 
@@ -23,9 +23,10 @@ Tick items as they are finished (`- [x]`). Claude: update this file at the end o
 - [x] Rules v1 + rules tests
 
 ## Phase 4 – Friend match
-- [ ] Create / join / invite link, full room, cleanup of old rooms
-- [ ] Lobby: seats, host settings, ready, auto-start
-- [ ] Synced race, results, podium, series, rematch, host hand-over
+- [x] Create / join / invite link, full room, cleanup of old rooms
+- [x] Lobby: seats, host settings, ready, auto-start
+- [x] Synced race, results, podium, series, rematch, host hand-over
+- [x] Engine: Monkeytype-style typing (wrong letters turn red, Backspace fixes, Space skips a word, correct words lock)
 
 ## Phase 5 – Stations + live duel
 - [ ] Station connect / connected / identify / auto-reconnect

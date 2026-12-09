@@ -62,6 +62,7 @@
           ".write": "auth != null && root.child('stations').child($seat).child('uid').val() === auth.uid",
           ".validate": "$seat.matches(/^[AB]$/) && newData.hasChildren(['correct', 'keys'])",
           "correct": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "pos": { ".validate": "newData.isNumber() && newData.val() >= 0" },
           "keys": { ".validate": "newData.isNumber() && newData.val() >= 0" },
           "goodKeys": { ".validate": "newData.isNumber() && newData.val() >= 0" },
           "finishedAt": { ".validate": "newData.isNumber()" },
@@ -195,7 +196,9 @@
           "$uid": {
             ".write": "auth != null && auth.uid === $uid",
             ".validate": "newData.hasChildren(['correct', 'keys'])",
+            "race": { ".validate": "newData.isNumber() && newData.val() >= 0" },
             "correct": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "pos": { ".validate": "newData.isNumber() && newData.val() >= 0" },
             "keys": { ".validate": "newData.isNumber() && newData.val() >= 0" },
             "goodKeys": { ".validate": "newData.isNumber() && newData.val() >= 0" },
             "finishedAt": { ".validate": "newData.isNumber()" },
