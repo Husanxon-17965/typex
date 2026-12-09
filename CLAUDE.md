@@ -21,6 +21,9 @@ Stack: Vite + React + TypeScript, Firebase Realtime Database + Auth, hosted on G
 
 ## Commands
 - `npm run dev` – player at http://localhost:5173/ , admin at http://localhost:5173/admin.html
-- `npm run emulators` – Firebase database + auth emulators (needs Java, installed by setup.ps1)
+- `npm run emulators` – Firebase database + auth emulators (needs Java 21+)
+- `npm run seed` – test admin in the emulators (run again after every emulator restart)
+- `npm run test:rules` – security rules tests (starts its own emulator; stop `npm run emulators` first)
 - `npm run test` – Vitest
 - `npm run build` – production build into `dist/`
+- Deploy: push to `main` → GitHub Actions publishes to Pages (setup steps in README.md)

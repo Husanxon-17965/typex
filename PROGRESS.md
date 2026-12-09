@@ -46,6 +46,6 @@ Tick items as they are finished (`- [x]`). Claude: update this file at the end o
 - [x] Results right after time is up (final writes; host/referee react to data, not only a timer)
 
 ## Phase 8 – Deploy + docs
-- [ ] GitHub Actions → Pages
-- [ ] README: Firebase setup steps + event-day checklist
-- [ ] Final rules deployed, clean build
+- [x] GitHub Actions → Pages (`.github/workflows/deploy.yml`: test, build, deploy; rules tests as a separate job)
+- [x] README: Firebase setup steps + event-day checklist
+- [x] Final rules, clean build (deploying the rules to the real project: README §2 step 8, needs the user's Firebase login)
