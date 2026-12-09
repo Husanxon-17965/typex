@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TYPE X · Friend room lobby</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2FD3C2;text-decoration:none}a:hover{color:#CFF7FF}
+button{cursor:pointer}
+.dot{animation:dot 1.4s ease-in-out infinite}
+@keyframes dot{50%{opacity:.25}}
+</style>
+
+</head>
+<body>
+<div style="width: 1440px; height: 900px; position: relative; overflow: hidden; background: #000; color: #F2FBFF; font-family: Archivo, system-ui, sans-serif">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 18% 35%, rgba(22,169,156,.14), transparent 50%)"></div>
+
+  <div style="position: absolute; left: 64px; right: 64px; top: 28px; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 18px">
+      <a href="05-friend-create-or-join.html" style="padding: 10px 16px; border: 1px solid #1C2230; border-radius: 999px; color: #C4CCDA; font-size: 15px">← Leave room</a>
+      <img src="../assets/dayx-logo.png" alt="IT Community DAY X" style="width: 44px; height: 44px">
+      <span style="font-weight: 900; font-stretch: 75%; font-size: 22px; text-transform: uppercase">Friend match</span>
+    </div>
+    <span style="display: flex; gap: 8px; align-items: center; font-size: 14px; color: #2FD3C2"><span style="width: 8px; height: 8px; border-radius: 50%; background: #16A99C"></span>connected · room closes in 58 min</span>
+  </div>
+
+  <div style="position: absolute; left: 64px; top: 112px; width: 540px; display: flex; flex-direction: column; gap: 22px">
+    <div style="border-radius: 26px; border: 1px solid rgba(22,169,156,.6); background: linear-gradient(160deg, rgba(22,169,156,.16), rgba(22,169,156,.02)); padding: 26px 28px; display: flex; flex-direction: column; gap: 14px">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: .3em; color: #2FD3C2">ROOM CODE</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 108px; line-height: 1; letter-spacing: .12em; color: #F2FBFF">K7P2</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <button style="height: 54px; border-radius: 14px; border: 0; background: #16A99C; color: #001A17; font: inherit; font-size: 16px; font-weight: 800">Copy invite link</button>
+        <button style="height: 54px; border-radius: 14px; border: 1px solid #2FD3C2; background: transparent; color: #2FD3C2; font: inherit; font-size: 16px; font-weight: 800">Share to Telegram</button>
+      </div>
+    </div>
+
+    <div style="border-radius: 22px; border: 1px solid #1C2230; background: #05070C; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 13px; font-weight: 700; letter-spacing: .25em; color: #8A93A6">RACE SETTINGS</span><span style="font-size: 13px; color: #5D6578">only the host can change</span></div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: 14px; border: 1px solid #1C2230; background: #000">
+        <button style="height: 44px; border: 0; border-radius: 10px; background: transparent; color: #8A93A6; font: inherit; font-weight: 700">Easy</button>
+        <button style="height: 44px; border: 0; border-radius: 10px; background: #2FD3C2; color: #001A17; font: inherit; font-weight: 800">Average</button>
+        <button style="height: 44px; border: 0; border-radius: 10px; background: transparent; color: #8A93A6; font: inherit; font-weight: 700">Hard</button>
+      </div>
+      <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 10px">
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: 14px; border: 1px solid #1C2230; background: #000">
+          <button style="height: 44px; border: 0; border-radius: 10px; background: transparent; color: #8A93A6; font: inherit; font-weight: 700">15</button>
+          <button style="height: 44px; border: 0; border-radius: 10px; background: #2FD3C2; color: #001A17; font: inherit; font-weight: 800">30</button>
+          <button style="height: 44px; border: 0; border-radius: 10px; background: transparent; color: #8A93A6; font: inherit; font-weight: 700">60</button>
+          <button style="height: 44px; border: 0; border-radius: 10px; background: transparent; color: #8A93A6; font: inherit; font-weight: 700">120</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 5px; border-radius: 14px; border: 1px solid #1C2230; background: #000">
+          <button style="height: 44px; border: 0; border-radius: 10px; background: #2FD3C2; color: #001A17; font: inherit; font-weight: 800">EN</button>
+          <button style="height: 44px; border: 0; border-radius: 10px; background: transparent; color: #8A93A6; font: inherit; font-weight: 700">UZ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 652px; right: 64px; top: 112px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 900; font-stretch: 75%; font-size: 34px; text-transform: uppercase">Players · 3 / 4</span><span style="font-size: 15px; color: #8A93A6">series so far: Husan 2 · Bekzod 1</span></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+      <div style="border-radius: 20px; padding: 20px; border: 2px solid #2BE4F3; background: rgba(43,228,243,.06); display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; letter-spacing: .2em"><span style="color: #2BE4F3">YOU · HOST</span><span style="color: #2FD3C2">✓ READY</span></div>
+        <div style="font-weight: 900; font-stretch: 70%; font-size: 48px; line-height: 1; text-transform: uppercase; color: #2BE4F3">Husan</div>
+        <div style="font-size: 14px; color: #8A93A6">best today 87 wpm</div>
+      </div>
+      <div style="border-radius: 20px; padding: 20px; border: 1px solid #1C2230; background: #05070C; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; letter-spacing: .2em"><span style="color: #A979FF">PLAYER 2</span><span style="color: #8A93A6">NOT READY</span></div>
+        <div style="font-weight: 900; font-stretch: 70%; font-size: 48px; line-height: 1; text-transform: uppercase; color: #8F4BFF">Bekzod</div>
+        <div style="font-size: 14px; color: #8A93A6">joined 1 min ago</div>
+      </div>
+      <div style="border-radius: 20px; padding: 20px; border: 1px solid #1C2230; background: #05070C; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; letter-spacing: .2em"><span style="color: #2FD3C2">PLAYER 3</span><span style="color: #2FD3C2">✓ READY</span></div>
+        <div style="font-weight: 900; font-stretch: 70%; font-size: 48px; line-height: 1; text-transform: uppercase; color: #2FD3C2">Laylo</div>
+        <div style="font-size: 14px; color: #8A93A6">joined just now</div>
+      </div>
+      <div style="border-radius: 20px; padding: 20px; border: 1px dashed #2A3244; display: flex; flex-direction: column; justify-content: center; gap: 8px; color: #8A93A6">
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700"><span class="dot" style="width: 10px; height: 10px; border-radius: 50%; background: #2A3244"></span>Seat 4 is free</div>
+        <div style="font-size: 14px">Share the code to invite one more friend</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 10px; border-radius: 22px; border: 1px solid #1C2230; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px">
+        <button style="height: 68px; border-radius: 16px; border: 2px solid #2FD3C2; background: rgba(22,169,156,.12); color: #2FD3C2; font: inherit; font-size: 19px; font-weight: 800">✓ I'm ready</button>
+        <a href="07-friend-race.html" style="height: 68px; border-radius: 16px; background: #16A99C; color: #001A17; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 19px; font-weight: 800">Start race · 2 of 3 ready</a>
+      </div>
+      <div style="font-size: 14px; color: #8A93A6">As host you can start now, or the race starts by itself 3 seconds after everyone is ready.</div>
+    </div>
+  </div>
+</div>
+
+
+
+
+</body></html>

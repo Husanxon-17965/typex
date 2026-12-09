@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env.local
+.env.*.local
+*.log
+firebase-debug.log
+database-debug.log
+ui-debug.log
+.firebase/
+.idea/workspace.xml
+.idea/shelf/
+.DS_Store

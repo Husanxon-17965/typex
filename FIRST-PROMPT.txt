@@ -1,0 +1,8 @@
+Read CLAUDE.md, PLAN.md, PROGRESS.md and design/README.md completely. Then look at every image in design/screens/ and read the matching HTML file in design/html/ so you know the exact colours, sizes and text.
+
+When you have gone through everything:
+1. Give me a short summary of what we are building (max 12 bullet points).
+2. List anything unclear, or anything you would change in the plan, and why.
+3. Wait for my "OK", then start Phase 1.
+
+Work phase by phase as PLAN.md section 14 says. At the end of each phase: run the tests and the build, tick PROGRESS.md, make a git commit, and tell me exactly what to open in the browser to check it. Use the Firebase emulators for everything online until I give you the real Firebase config.
