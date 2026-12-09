@@ -40,6 +40,11 @@ export interface DuelResults {
   tie: boolean;
 }
 
+export interface ChampionInfo {
+  name: string;
+  path: Array<{ roundName: string; opponent: string | null; score: number | null; oppScore: number | null }>;
+}
+
 export interface Live {
   mode: LiveMode;
   cupId: string | null;
@@ -59,13 +64,15 @@ export interface Live {
   duration: number;
   lang: Lang;
   text: string;
-  /** +1 on every start/restart; progress of older runs is ignored */
+  /** new value on every start/restart (the start time); progress of older runs is ignored */
   runId: number;
   phase: LivePhase;
   startAt: number;
   endAt: number;
   progress: Partial<Record<Seat, LiveProgress>>;
   results: DuelResults | null;
+  /** set after the final: both laptops show the champion screen */
+  champion: ChampionInfo | null;
 }
 
 function isRecord(v: unknown): v is Record<string, unknown> {
@@ -117,6 +124,19 @@ export function parseLive(raw: unknown): Live {
     };
   }
   const phase = PHASES.find((p) => p === r.phase) ?? 'idle';
+  let champion: ChampionInfo | null = null;
+  if (isRecord(r.champion) && typeof r.champion.name === 'string') {
+    const rawPath: unknown[] = Array.isArray(r.champion.path) ? r.champion.path : [];
+    champion = {
+      name: r.champion.name,
+      path: rawPath.filter(isRecord).map((p) => ({
+        roundName: str(p.roundName),
+        opponent: typeof p.opponent === 'string' ? p.opponent : null,
+        score: typeof p.score === 'number' ? p.score : null,
+        oppScore: typeof p.oppScore === 'number' ? p.oppScore : null,
+      })),
+    };
+  }
   return {
     mode: r.mode === 'cup' ? 'cup' : 'test',
     cupId: typeof r.cupId === 'string' ? r.cupId : null,
@@ -138,6 +158,7 @@ export function parseLive(raw: unknown): Live {
     endAt: num(r.endAt),
     progress,
     results,
+    champion,
   };
 }
 

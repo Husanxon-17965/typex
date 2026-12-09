@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CLOCK_OK_MS, clockOk, type Seat, type Station } from '../../cup/live';
 import { useCupConfig, useLive, useStations } from '../../realtime/hooks';
+import { releaseLiveMatch } from '../../realtime/cups';
 import { loadDuel, testDuelSetup } from '../../realtime/live';
 import { identifyStation, newCupCode, removeStation } from '../../realtime/stations';
 import { Button, Icon, cx } from '../../ui';
@@ -183,7 +184,9 @@ export function Stations() {
             leadingIcon="play"
             disabled={duelBusy}
             onClick={() => {
-              void loadDuel(testDuelSetup()).then(() => navigate('/live'));
+              void releaseLiveMatch(live)
+                .then(() => loadDuel(testDuelSetup()))
+                .then(() => navigate('/live'));
             }}
           >
             {duelBusy ? 'A duel is running' : 'Run test duel'}

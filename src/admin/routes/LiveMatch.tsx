@@ -10,8 +10,11 @@ import {
   type Station,
 } from '../../cup/live';
 import { useServerNow } from '../../firebase/hooks';
-import { useLive, useStations } from '../../realtime/hooks';
-import { clearLive, loadDuel, startDuel, testDuelSetup } from '../../realtime/live';
+import { useActiveCup, useCupLog, useLive, useStations } from '../../realtime/hooks';
+import { loadDuel, startDuel, testDuelSetup } from '../../realtime/live';
+import { endLiveDuel, loadCupMatch, releaseLiveMatch } from '../../realtime/cups';
+import { matchLabel, nextQueued } from '../../cup/bracket';
+import { useNavigate } from 'react-router-dom';
 import { laneFill } from '../../rooms/room';
 import { BarProgress, Button, Dot, cx } from '../../ui';
 import { DIFFICULTY_LABEL } from '../../player/solo/labels';
@@ -67,21 +70,92 @@ function SeatCard({ live, seat, side, station, pill, highlight }: CardProps) {
   );
 }
 
+function hhmm(ms: number): string {
+  const d = new Date(ms);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
 function Aside({ live }: { live: Live | null }) {
-  const busy = live?.phase === 'countdown' || live?.phase === 'running';
+  const cup = useActiveCup();
+  const log = useCupLog(cup?.id ?? null);
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const laptopsBusy = !!live && (live.phase === 'ready' || live.phase === 'countdown' || live.phase === 'running');
+  const next = cup ? nextQueued(cup) : null;
+  const loadTest = () => {
+    setBusy(true);
+    void releaseLiveMatch(live)
+      .then(() => loadDuel(testDuelSetup()))
+      .finally(() => setBusy(false));
+  };
   return (
     <aside className="lv-aside">
       <div className="lv-box">
         <div className="lv-box__label">UP NEXT</div>
-        <div className="lv-box__title">No cup yet</div>
-        <div className="lv-box__text">Create a cup and add duels on the Bracket page. They queue up here.</div>
-        <Button tone="cyan" variant="outline" size="md" block leadingIcon="play" disabled={busy} onClick={() => void loadDuel(testDuelSetup())}>
-          Load a test duel
-        </Button>
+        {cup && next ? (
+          <>
+            <div className="lv-box__title">
+              {next.a} vs {next.b}
+            </div>
+            <div className="lv-box__text">
+              {matchLabel(cup.size, next)} · {DIFFICULTY_LABEL[cup.difficulty]} · {cup.duration}s
+            </div>
+            <Button
+              tone="cyan"
+              size="md"
+              block
+              leadingIcon="play"
+              disabled={laptopsBusy || busy}
+              onClick={() => {
+                setBusy(true);
+                void loadCupMatch(cup, next, live)
+                  .catch(() => undefined)
+                  .finally(() => setBusy(false));
+              }}
+            >
+              Start next duel
+            </Button>
+            <div className="lv-box__hint">{laptopsBusy ? 'Unlocks when this duel ends' : 'Loads it on both laptops'}</div>
+          </>
+        ) : cup ? (
+          <>
+            <div className="lv-box__title">{cup.champion ? 'Cup finished' : 'Nothing queued'}</div>
+            <div className="lv-box__text">
+              {cup.champion ? `${cup.champion} won ${cup.name}.` : 'Add duels on the Bracket page, or draw the next round.'}
+            </div>
+            {!cup.champion && (
+              <Button tone="cyan" variant="outline" size="md" block onClick={() => navigate('/bracket')}>
+                Open bracket
+              </Button>
+            )}
+          </>
+        ) : (
+          <>
+            <div className="lv-box__title">No cup yet</div>
+            <div className="lv-box__text">Create a cup and add duels on the Bracket page. They queue up here.</div>
+          </>
+        )}
+        <button type="button" className="lv-box__test" disabled={laptopsBusy || busy} onClick={loadTest}>
+          Load a test duel instead
+        </button>
       </div>
       <div className="lv-box lv-box--grow">
         <div className="lv-box__label">ACTIVITY</div>
-        <div className="lv-box__text">No activity yet. Cup results and duels show here.</div>
+        {log.length === 0 ? (
+          <div className="lv-box__text">No activity yet. Cup results and duels show here.</div>
+        ) : (
+          <ul className="lv-log">
+            {log.map((e) => (
+              <li key={e.id}>
+                <span className="lv-log__time">{hhmm(e.at)}</span>
+                <span>
+                  {e.hl && <b className="lv-tone-cyan">{e.hl}</b>}
+                  {e.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </aside>
   );
@@ -187,7 +261,7 @@ export function LiveMatch() {
                 </span>
               </div>
               <div className="lv-ctrl__btns">
-                <Button tone="neutral" variant="outline" size="md" disabled={busy} onClick={() => act(clearLive)}>
+                <Button tone="neutral" variant="outline" size="md" disabled={busy} onClick={() => act(() => endLiveDuel(live))}>
                   Cancel
                 </Button>
                 <Button tone="cyan" size="md" leadingIcon="play" disabled={busy} onClick={() => act(() => startDuel(live))}>
@@ -209,7 +283,7 @@ export function LiveMatch() {
                 <Button tone="neutral" variant="outline" size="md" disabled={busy} onClick={() => act(() => startDuel(live))}>
                   Restart duel
                 </Button>
-                <Button tone="alert" variant="outline" size="md" leadingIcon="stop" disabled={busy} onClick={() => act(clearLive)}>
+                <Button tone="alert" variant="outline" size="md" leadingIcon="stop" disabled={busy} onClick={() => act(() => endLiveDuel(live))}>
                   Stop
                 </Button>
               </div>
@@ -223,16 +297,24 @@ export function LiveMatch() {
                   : `${live.names[res.winner ?? 'A']} wins ${Math.max(res.A.score, res.B.score)}–${Math.min(res.A.score, res.B.score)}.`}
                 <br />
                 <span className="lv-ctrl__dim">
-                  {live.mode === 'test' ? 'Test duel done: both laptops work.' : 'The result is in the bracket.'}
+                  {live.mode === 'test'
+                    ? 'Test duel done: both laptops work.'
+                    : res.tie
+                      ? 'Same text length, new text. The bracket waits for the rematch.'
+                      : live.champion
+                        ? `${live.champion.name} wins the cup! Both laptops show the champion.`
+                        : 'The result is in the bracket. Start the next duel on the right.'}
                 </span>
               </div>
               <div className="lv-ctrl__btns">
-                <Button tone="neutral" variant="outline" size="md" disabled={busy} onClick={() => act(clearLive)}>
+                <Button tone="neutral" variant="outline" size="md" disabled={busy} onClick={() => act(() => endLiveDuel(live))}>
                   Done
                 </Button>
-                <Button tone="cyan" size="md" leadingIcon="refresh" disabled={busy} onClick={() => act(() => startDuel(live))}>
-                  {res.tie ? 'Rematch' : 'Run again'}
-                </Button>
+                {(res.tie || live.mode === 'test') && (
+                  <Button tone="cyan" size="md" leadingIcon="refresh" disabled={busy} onClick={() => act(() => startDuel(live))}>
+                    {res.tie ? 'Rematch' : 'Run again'}
+                  </Button>
+                )}
               </div>
             </>
           )}

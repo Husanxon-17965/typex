@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { Live, Seat, Station } from '../cup/live';
 import type { Room } from '../rooms/room';
+import type { Cup } from '../cup/bracket';
+import { watchActiveCup, watchCupLog, type LogEntry } from './cups';
 import { watchLive } from './live';
 import { watchCupConfig, watchStations, type CupConfig } from './stations';
 import { startPlayerPresence, watchAdminOnline, watchOnlinePlayers, type OnlinePlayer } from './presence';
@@ -86,4 +88,22 @@ export function useCupConfig(): CupConfig | null | undefined {
   const [config, setConfig] = useState<CupConfig | null | undefined>(undefined);
   useEffect(() => watchCupConfig(setConfig), []);
   return config;
+}
+
+/** Admin only: the active cup. undefined while loading, null when there is none. */
+export function useActiveCup(): Cup | null | undefined {
+  const [cup, setCup] = useState<Cup | null | undefined>(undefined);
+  useEffect(() => watchActiveCup(setCup), []);
+  return cup;
+}
+
+/** Admin only: the newest activity of a cup first. */
+export function useCupLog(cupId: string | null): LogEntry[] {
+  const [entries, setEntries] = useState<LogEntry[]>([]);
+  useEffect(() => {
+    setEntries([]);
+    if (!cupId) return;
+    return watchCupLog(cupId, setEntries);
+  }, [cupId]);
+  return entries;
 }

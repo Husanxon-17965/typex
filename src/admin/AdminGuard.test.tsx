@@ -18,6 +18,8 @@ vi.mock('../realtime/hooks', () => ({
   useLive: () => null,
   useStations: () => ({}),
   useCupConfig: () => null,
+  useActiveCup: () => null,
+  useCupLog: () => [],
 }));
 vi.mock('../realtime/presence', () => ({ startAdminPresence: () => () => undefined }));
 vi.mock('../firebase/app', () => ({ getFirebase: () => null }));
@@ -55,5 +57,11 @@ describe('admin guard', () => {
     renderAt('/live');
     expect(screen.getByRole('heading', { name: 'No duel running' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Load test duel' })).toBeInTheDocument();
+  });
+  it('the bracket without a cup links to create one', () => {
+    session = { status: 'admin', user: { uid: 'boss' } as never };
+    renderAt('/bracket');
+    expect(screen.getByRole('heading', { name: 'No cup yet' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Create a cup/ })).toHaveAttribute('href', '/cups/new');
   });
 });

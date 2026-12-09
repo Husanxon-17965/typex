@@ -1,5 +1,5 @@
 // Reads the Firebase web config from Vite env vars. No Firebase SDK import here, so solo mode
-// never loads Firebase. (Firebase init itself comes in Phase 3, in src/firebase/app.ts.)
+// never loads Firebase (init is in src/firebase/app.ts).
 
 export interface FirebaseWebConfig {
   apiKey: string;
@@ -21,6 +21,11 @@ function str(env: Env, key: string): string {
   return typeof v === 'string' ? v.trim() : '';
 }
 
+/** The emulator database with the security rules applied: `<project>-default-rtdb`. */
+export function emulatorDatabaseUrl(projectId: string): string {
+  return `http://127.0.0.1:9000/?ns=${projectId}-default-rtdb`;
+}
+
 /** Returns the config, or null when online modes are not configured. */
 export function readFirebaseEnv(env: Env = import.meta.env): FirebaseEnvConfig | null {
   const useEmulators = str(env, 'VITE_USE_EMULATORS').toLowerCase() === 'true';
@@ -32,14 +37,17 @@ export function readFirebaseEnv(env: Env = import.meta.env): FirebaseEnvConfig |
     appId: str(env, 'VITE_FIREBASE_APP_ID'),
   };
   if (useEmulators) {
-    // The emulators accept any values; fall back to the demo project.
+    // The emulators accept any values; fall back to the demo project. The database is always the
+    // project's default instance: the emulator applies database.rules.json only to that one (any
+    // other namespace would run without security rules).
+    const projectId = config.projectId || 'demo-typex';
     return {
       useEmulators,
       config: {
         apiKey: config.apiKey || 'demo-key',
-        authDomain: config.authDomain || 'demo-typex.firebaseapp.com',
-        databaseURL: config.databaseURL || 'http://127.0.0.1:9000/?ns=demo-typex',
-        projectId: config.projectId || 'demo-typex',
+        authDomain: config.authDomain || `${projectId}.firebaseapp.com`,
+        databaseURL: emulatorDatabaseUrl(projectId),
+        projectId,
         appId: config.appId || 'demo-app',
       },
     };

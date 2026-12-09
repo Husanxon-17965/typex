@@ -1,0 +1,336 @@
+/* Screen 19 – bracket. Values from design/html/19-admin-bracket.html */
+.br {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  flex: 1;
+  min-height: 0;
+}
+.br-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.br-chips {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+.br-chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--text-2);
+}
+.br-chip--on {
+  border-color: transparent;
+  background: rgba(43, 228, 243, 0.12);
+  color: var(--cyan);
+}
+.br-error {
+  font-size: 15px;
+  color: var(--alert-text);
+}
+.br-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text-2);
+  font-size: 15px;
+}
+.br-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* add a duel */
+.br-add {
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.br-add__title {
+  margin: 0;
+  font-weight: 900;
+  font-stretch: 75%;
+  font-size: 26px;
+  text-transform: uppercase;
+}
+.br-add__text {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.br-add__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.br-add__info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+.br-add__info > span:first-child {
+  color: var(--muted);
+}
+.br-add__error {
+  font-size: 13px;
+  color: var(--alert-text);
+}
+.br-add__close {
+  border: 1px dashed var(--line-2);
+  background: transparent;
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.br-add__close:hover {
+  border-color: var(--amber);
+}
+.br-add__close--confirm {
+  border-style: solid;
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.br-add__foot {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--faint);
+  line-height: 1.45;
+}
+
+/* columns */
+.br-cols {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.br-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.br-col__title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+}
+.br-col__title--now {
+  color: var(--cyan);
+}
+.br-col__list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 10px;
+}
+.br-match {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  overflow: hidden;
+  font-size: 15px;
+}
+.br-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+}
+.br-row > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.br-row--win {
+  background: rgba(43, 228, 243, 0.1);
+  font-weight: 800;
+  color: var(--cyan);
+}
+.br-row--lose {
+  color: var(--faint);
+}
+.br-match--live {
+  border: 2px solid var(--alert);
+  background: rgba(255, 77, 109, 0.06);
+}
+.br-live__head {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--alert-text);
+}
+.br-live__row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px;
+}
+.br-live__row--last {
+  padding-bottom: 10px;
+}
+.br-match--queued,
+.br-match--bye {
+  border: 1px dashed var(--cyan);
+  background: transparent;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.br-match--bye {
+  border-color: var(--line-2);
+}
+.br-match__vs {
+  color: var(--ice);
+  font-weight: 700;
+}
+.br-match__sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+.br-match__btns {
+  display: flex;
+  gap: 12px;
+  margin-top: 2px;
+}
+.br-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cyan);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.br-link:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+.br-link--dim {
+  color: var(--muted);
+  font-weight: 700;
+}
+.br-link--dim:hover {
+  color: var(--text);
+}
+.br-edit {
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--night);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  padding: 0 10px;
+}
+.br-match--empty {
+  border: 1px dashed var(--line-2);
+  background: transparent;
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+.br-draw {
+  min-height: 64px;
+  border-radius: 14px;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px;
+}
+.br-draw span {
+  font-size: 12px;
+  font-weight: 500;
+}
+.br-draw--on {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  color: var(--on-cyan);
+  cursor: pointer;
+}
+.br-draw--on:hover {
+  filter: brightness(1.08);
+}
+.br-champ {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.br-champ__cup {
+  color: var(--line-2);
+}
+.br-champ__cup--won {
+  color: var(--cyan);
+  filter: drop-shadow(0 0 18px rgba(43, 228, 243, 0.5));
+}
+.br-champ__name {
+  font-size: 14px;
+  color: var(--muted);
+}
+.br-champ__name--won {
+  font-weight: 900;
+  font-stretch: 72%;
+  font-size: 28px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+@media (max-width: 1279px) {
+  .br-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .br-cols {
+    overflow-x: auto;
+    grid-auto-columns: minmax(170px, 1fr);
+  }
+}

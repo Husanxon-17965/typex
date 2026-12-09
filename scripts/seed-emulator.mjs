@@ -2,7 +2,8 @@
 // Usage: npm run emulators (in one terminal), then npm run seed (in another).
 const AUTH = 'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1';
 const DB = 'http://127.0.0.1:9000';
-const NS = 'demo-typex';
+// The default instance: the only one the emulator protects with database.rules.json.
+const NS = 'demo-typex-default-rtdb';
 const EMAIL = 'admin@typex.test';
 const PASSWORD = 'typex-admin';
 

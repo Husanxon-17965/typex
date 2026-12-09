@@ -206,3 +206,41 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.lv-box__hint {
+  font-size: 12px;
+  color: var(--faint);
+}
+.lv-box__test {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.lv-box__test:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+.lv-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  overflow-y: auto;
+}
+.lv-log li {
+  display: flex;
+  gap: 10px;
+}
+.lv-log__time {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}

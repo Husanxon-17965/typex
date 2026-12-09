@@ -1,0 +1,176 @@
+/* Screen 18 – create a cup. Values from design/html/18-admin-new-cup.html */
+.nc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 32px;
+  flex: 1;
+}
+.nc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+.nc-title {
+  font-size: 64px;
+}
+.nc-warn {
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 181, 71, 0.5);
+  background: rgba(255, 181, 71, 0.08);
+  color: var(--amber);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.nc-warn b {
+  color: var(--text);
+}
+.nc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nc-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+.nc-input {
+  height: 54px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 18px;
+  letter-spacing: 0;
+  font-weight: 600;
+  padding: 0 16px;
+}
+.nc-sizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.nc-size {
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.nc-size--on {
+  border: 2px solid var(--cyan);
+  padding: 15px 17px;
+  background: rgba(43, 228, 243, 0.08);
+}
+.nc-size__n {
+  font-weight: 900;
+  font-stretch: 72%;
+  font-size: 40px;
+  line-height: 1;
+}
+.nc-size--on .nc-size__n {
+  color: var(--cyan);
+}
+.nc-size__note {
+  font-size: 14px;
+  color: var(--muted);
+}
+.nc-size--on .nc-size__note {
+  color: var(--text-2);
+}
+.nc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.7fr);
+  gap: 18px;
+}
+.nc-radio {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  font-size: 16px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.nc-radio--on {
+  border-color: var(--cyan);
+  background: rgba(43, 228, 243, 0.06);
+  color: var(--text);
+}
+.nc-radio input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--cyan);
+}
+.nc-dim {
+  color: var(--muted);
+}
+.nc-error {
+  font-size: 15px;
+  color: var(--alert-text);
+}
+.nc-go {
+  align-self: flex-start;
+  padding: 0 30px;
+  font-size: 19px;
+}
+.nc-preview {
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-self: start;
+}
+.nc-preview__title {
+  font-weight: 900;
+  font-stretch: 75%;
+  font-size: 28px;
+}
+.nc-preview__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nc-preview__round {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+}
+.nc-preview__slot {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--line-2);
+  color: var(--muted);
+  font-size: 15px;
+}
+.nc-preview__tip {
+  margin-top: 6px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(22, 169, 156, 0.1);
+  border: 1px solid rgba(22, 169, 156, 0.5);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ice);
+}
+@media (max-width: 1279px) {
+  .nc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

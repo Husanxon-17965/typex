@@ -18,7 +18,7 @@ import { Stage, cx } from '../../ui';
 import { useOnlineUser } from '../components/OnlineGate';
 import { Connect } from '../station/Connect';
 import { Connected } from '../station/Connected';
-import { Countdown, Duel, DuelResult, MatchReady } from '../station/DuelScreens';
+import { Champion, Countdown, Duel, DuelResult, MatchReady } from '../station/DuelScreens';
 import '../station/station.css';
 
 function cupLabelOf(info: CupCodeInfo | null): string | null {
@@ -145,6 +145,7 @@ export function Station() {
   if (live && phase === 'ready') screen = <MatchReady live={live} seat={seat} />;
   else if (live && (phase === 'countdown' || phase === 'running') && now < live.startAt) screen = <Countdown live={live} seat={seat} />;
   else if (live && (phase === 'countdown' || phase === 'running')) screen = <Duel key={live.runId} live={live} seat={seat} />;
+  else if (live && phase === 'results' && live.champion) screen = <Champion live={live} />;
   else if (live && phase === 'results' && live.results) screen = <DuelResult live={live} seat={seat} />;
   else {
     screen = (

@@ -436,3 +436,55 @@ export function DuelResult({ live, seat }: ScreenProps) {
     </Stage>
   );
 }
+
+// ---- 16 · champion -----------------------------------------------------------------------
+
+/** Screen 16 – after the final, both laptops celebrate the champion and their path. */
+export function Champion({ live }: { live: Live }) {
+  const champ = live.champion;
+  if (!champ) return null;
+  return (
+    <Stage
+      label="Champion"
+      className="champ"
+      backdrop={
+        <>
+          <div className="champ__glow" />
+          <span className="win__bit" style={{ left: 'calc(260px + var(--gx))', top: 160, width: 18, height: 18, background: 'var(--purple)' }} />
+          <span className="win__bit" style={{ left: 'calc(1150px + var(--gx))', top: 120, width: 14, height: 14, background: 'var(--cyan)' }} />
+          <span className="win__bit" style={{ left: 'calc(330px + var(--gx))', top: 260, width: 6, height: 120, background: 'var(--cyan)' }} />
+          <span className="win__bit" style={{ left: 'calc(1090px + var(--gx))', top: 240, width: 6, height: 90, background: 'var(--ice)' }} />
+          <span className="win__bit" style={{ left: 'calc(1106px + var(--gx))', top: 290, width: 6, height: 40, background: 'var(--teal)' }} />
+        </>
+      }
+    >
+      <Ring size={500} inner={64} spin className="champ__ring" style={{ animationDuration: '14s' }} />
+      <Logo size={250} className="champ__logo" />
+      <div className="champ__head">
+        <div className="champ__label">{(live.cupName || 'DAY X Cup').toUpperCase()} · CHAMPION</div>
+        <h1 className="champ__name" style={{ fontSize: nameSize(champ.name, 170, 1300) }}>
+          {champ.name}
+        </h1>
+      </div>
+      <div className="champ__path" style={{ gridTemplateColumns: `repeat(${Math.max(1, champ.path.length)}, minmax(0, 1fr))` }}>
+        {champ.path.map((p, i) => (
+          <div key={`${p.roundName}-${i}`} className={cx('champ__step', i === champ.path.length - 1 && 'champ__step--final')}>
+            <div className="champ__round">{p.roundName.toUpperCase()}</div>
+            <div className="champ__beat">
+              {p.opponent ? (
+                <>
+                  beat {p.opponent}{' '}
+                  <span className="tone-cyan">
+                    {p.score}–{p.oppScore}
+                  </span>
+                </>
+              ) : (
+                'free pass'
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Stage>
+  );
+}

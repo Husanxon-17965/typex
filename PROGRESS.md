@@ -31,12 +31,13 @@ Tick items as they are finished (`- [x]`). Claude: update this file at the end o
 ## Phase 5 – Stations + live duel
 - [x] Station connect / connected / identify / auto-reconnect
 - [x] Admin Stations page + test duel
-- [x] `/live` flow: player screens 11–15, admin Live page (Up next + activity log filled in Phase 6)
+- [x] `/live` flow: player screens 11–15, admin Live page
 
 ## Phase 6 – Cup bracket
-- [ ] bracket.ts + tests (add-as-you-go, draw, fast mode, byes, ties)
-- [ ] New cup, Bracket page, Start queued match, results into bracket
-- [ ] Draw modal, champion screen (16)
+- [x] bracket.ts + tests (add-as-you-go, draw, fast mode, byes, ties)
+- [x] New cup, Bracket page, Start queued match, results into bracket
+- [x] Draw modal, champion screen (16)
+- [x] Fix: emulator dev now uses the rules-protected `demo-typex-default-rtdb` (before, local dev ran without rules)
 
 ## Phase 7 – Polish
 - [ ] Sounds + mute, confetti, reduced motion

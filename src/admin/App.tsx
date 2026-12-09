@@ -1,8 +1,9 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AdminLayout } from './AdminLayout';
-import { Placeholder } from './routes/Placeholder';
+import { Bracket } from './routes/Bracket';
 import { LiveMatch } from './routes/LiveMatch';
 import { Login } from './routes/Login';
+import { NewCup } from './routes/NewCup';
 import { Stations } from './routes/Stations';
 import { AdminSessionProvider } from './session';
 
@@ -13,8 +14,8 @@ export function AdminRoutes() {
       {/* AdminLayout sends everyone who is not a signed-in admin to /login. */}
       <Route element={<AdminLayout />}>
         <Route path="/stations" element={<Stations />} />
-        <Route path="/cups/new" element={<Placeholder eyebrow="Cups › New" title="Create a cup" phase={6} />} />
-        <Route path="/bracket" element={<Placeholder eyebrow="Bracket" title="No cup yet" phase={6} />} />
+        <Route path="/cups/new" element={<NewCup />} />
+        <Route path="/bracket" element={<Bracket />} />
         <Route path="/live" element={<LiveMatch />} />
       </Route>
       <Route path="*" element={<Navigate to="/stations" replace />} />

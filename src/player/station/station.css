@@ -1074,3 +1074,82 @@
   font-size: 15px;
   color: var(--muted);
 }
+
+/* ---------- 16 champion ---------- */
+.champ__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(43, 228, 243, 0.18), transparent 45%),
+    radial-gradient(circle at 50% 95%, rgba(143, 75, 255, 0.22), transparent 45%);
+}
+.champ__ring {
+  position: absolute;
+  left: 470px;
+  top: calc(20px + var(--gy, 0px) * 0.5);
+}
+.champ__logo {
+  position: absolute;
+  left: 595px;
+  top: calc(145px + var(--gy, 0px) * 0.5);
+}
+.champ__head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(520px + var(--gy, 0px) * 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.champ__label {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.4em;
+  color: var(--ice);
+}
+.champ__name {
+  margin: 0;
+  font-weight: 900;
+  font-stretch: 66%;
+  line-height: 0.9;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: linear-gradient(90deg, var(--cyan), var(--ice) 45%, var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.champ__path {
+  position: absolute;
+  left: 220px;
+  right: 220px;
+  top: calc(760px + var(--gy, 0px) * 0.5);
+  display: grid;
+  gap: 18px;
+}
+.champ__step {
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.champ__step--final {
+  border-color: var(--cyan);
+  background: rgba(43, 228, 243, 0.08);
+}
+.champ__round {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+.champ__step--final .champ__round {
+  color: var(--cyan);
+}
+.champ__beat {
+  font-size: 17px;
+  font-weight: 700;
+  margin-top: 4px;
+}

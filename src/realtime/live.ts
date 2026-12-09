@@ -9,6 +9,7 @@ import {
   DUEL_COUNTDOWN_MS,
   TEST_DUEL_SECONDS,
   parseLive,
+  type ChampionInfo,
   type DuelResults,
   type Live,
   type Seat,
@@ -77,13 +78,15 @@ export async function startDuel(live: Live): Promise<void> {
   const startAt = Math.round(serverNow()) + DUEL_COUNTDOWN_MS;
   await update(liveRef(), {
     phase: 'countdown',
-    runId: live.runId + 1,
+    // unique per start, so progress written for an earlier duel can never count for this one
+    runId: Math.max(startAt, live.runId + 1),
     seed,
     text,
     startAt,
     endAt: startAt + live.duration * 1000,
     progress: null,
     results: null,
+    champion: null,
   });
 }
 
@@ -96,7 +99,7 @@ export async function clearLive(): Promise<void> {
   await set(liveRef(), { phase: 'idle' });
 }
 
-/** Admin: the final results (phase → results). */
-export async function publishDuelResults(results: DuelResults): Promise<void> {
-  await update(liveRef(), { phase: 'results', results });
+/** Admin: the final results (phase → results), with the champion after a cup final. */
+export async function publishDuelResults(results: DuelResults, champion: ChampionInfo | null = null): Promise<void> {
+  await update(liveRef(), { phase: 'results', results, champion });
 }
