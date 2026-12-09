@@ -18,6 +18,6 @@ export { Segmented } from './Segmented';
 export type { SegmentedOption } from './Segmented';
 export { Sidebar } from './Sidebar';
 export type { SidebarItem } from './Sidebar';
-export { Stage, STAGE_H, STAGE_W, fitScale } from './Stage';
+export { Stage, STAGE_H, STAGE_W, fitScale, isPhoneLayout, usePhoneLayout } from './Stage';
 export { ConnectionBanner } from './ConnectionBanner';
 export { Confetti } from './Confetti';

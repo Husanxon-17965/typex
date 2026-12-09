@@ -54,3 +54,10 @@ Tick items as they are finished (`- [x]`). Claude: update this file at the end o
 - [x] Two colour themes in `tokens.css`: classic (old green/white, default) and brand (new cyan/purple)
 - [x] Green copies of the logo (`public/*-classic.png`), logo + favicon follow the theme
 - [x] Admin → Settings → one button switches every screen (REST poll every 5 s, `theme` node in the rules)
+
+## Extra – Phone layout
+- [x] Stage phone mode (< 900 px wide or < 500 px high): no zoom, scrolling one-column layout; laptops unchanged
+- [x] Phone layouts: Home, Solo setup / typing / result, Friend create-join / name prompt / lobby / race / results
+- [x] Phone keyboards: hidden field read through `diffInput` on touch devices, "Tap here to type", Setup/Restart buttons
+- [x] Cup duel on a phone: "Laptops only" notice
+- [ ] Try one round on a real Android phone and a real iPhone (can't be tested here)

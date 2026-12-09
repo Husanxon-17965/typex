@@ -14,8 +14,8 @@ import {
   saveStation,
   type CupCodeInfo,
 } from '../../realtime/stations';
-import { Stage, cx } from '../../ui';
-import { useOnlineUser } from '../components/OnlineGate';
+import { Stage, cx, usePhoneLayout } from '../../ui';
+import { Notice, useOnlineUser } from '../components/OnlineGate';
 import { Connect } from '../station/Connect';
 import { Connected } from '../station/Connected';
 import { Champion, Countdown, Duel, DuelResult, MatchReady } from '../station/DuelScreens';
@@ -39,7 +39,22 @@ function IdentifyFlash({ seat }: { seat: Seat }) {
  * `#/station` – a stand laptop. Not connected: screen 09. Connected: 10, then the duel screens
  * 11–15 follow `live.phase`. Reconnects to the saved seat after a refresh.
  */
+/** Cup duels run on the two stand laptops: phones get a notice instead. */
 export function Station() {
+  const phone = usePhoneLayout();
+  if (phone) {
+    return (
+      <Notice
+        eyebrow="MODE 03 · CUP DUEL"
+        title="Laptops only"
+        text="Cup duels are played on the two laptops at the DAY X stand. On your phone you can play Solo or a Friend match."
+      />
+    );
+  }
+  return <StationScreen />;
+}
+
+function StationScreen() {
   const user = useOnlineUser();
   const stations = useStations();
   const live = useLive();

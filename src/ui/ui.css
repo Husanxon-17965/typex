@@ -26,6 +26,48 @@
   width: var(--stage-w);
 }
 
+/* ---------- Stage, phone layout (Stage.tsx isPhoneLayout) ----------
+   No zoom: the page scrolls and the screen's top-level pieces stack in one column. Screens add
+   their own `.stage--phone …` rules at the end of their CSS file. Laptops never get these. */
+.stage-viewport--phone {
+  position: static;
+  overflow: visible;
+  min-height: 100dvh;
+}
+.stage--phone {
+  min-height: 100dvh;
+  overflow: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+.stage--phone .stage__backdrop {
+  position: fixed;
+  overflow: hidden;
+}
+.stage--phone .stage__box {
+  position: relative;
+  left: 0;
+  width: 100%;
+  min-height: 100dvh;
+  /* bottom: room for the fixed mute buttons */
+  padding: max(14px, env(safe-area-inset-top)) 16px max(60px, calc(env(safe-area-inset-bottom) + 50px));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.stage--phone .stage__box > * {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  margin: 0;
+}
+.stage--phone .btn--xl,
+.stage--phone .btn--lg {
+  height: 54px;
+  font-size: 17px;
+}
+
 /* ---------- Button ---------- */
 .btn {
   display: inline-flex;
@@ -618,4 +660,19 @@ button.back-pill {
 }
 .mute-btn--music {
   left: 52px;
+}
+
+/* ---------- shared phone tweaks ---------- */
+.stage--phone .btn .kbd {
+  display: none;
+}
+.stage--phone .seg--lg .seg__opt {
+  height: 48px;
+  font-size: 17px;
+}
+.stage--phone .seg__opt {
+  min-width: 0;
+}
+.stage--phone .display {
+  font-size: clamp(44px, 13vw, 60px);
 }

@@ -246,3 +246,83 @@
   font-size: 13px;
   color: var(--faint);
 }
+
+/* ---------- phone layout ---------- */
+.stage--phone .solo-result__top {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.stage--phone .solo-result__brand {
+  gap: 10px;
+  font-size: 13px;
+}
+.stage--phone .solo-result__brand .logo {
+  width: 40px;
+  height: 40px;
+}
+.stage--phone .solo-result__main {
+  width: auto;
+}
+.stage--phone .solo-result__wpm {
+  font-size: 120px;
+}
+.stage--phone .solo-result__pb {
+  align-self: flex-start;
+}
+.stage--phone .solo-result__pair {
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+.stage--phone .solo-result__big {
+  font-size: 40px;
+}
+.stage--phone .solo-result__rank {
+  font-size: 30px;
+}
+.stage--phone .solo-result__chart {
+  padding: 14px 14px 10px;
+}
+.stage--phone .solo-result__chart-head {
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.stage--phone .speed-chart {
+  height: 180px;
+}
+.stage--phone .solo-result__stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stage--phone .solo-result__cell {
+  padding: 14px 16px;
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+}
+.stage--phone .solo-result__cell:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+.stage--phone .solo-result__cell:last-child {
+  grid-column: 1 / -1;
+  border-right: 0;
+  border-bottom: 0;
+}
+.stage--phone .solo-result__cell-val {
+  font-size: 24px;
+}
+.stage--phone .solo-result__keys {
+  padding: 14px;
+}
+.stage--phone .solo-result__keys-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.stage--phone .key-heat {
+  font-size: 12px;
+}
+.stage--phone .key-heat__key {
+  width: 28px;
+  height: 34px;
+}
+.stage--phone .solo-result__actions {
+  gap: 10px;
+}

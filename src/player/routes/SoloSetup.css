@@ -172,3 +172,65 @@
   padding: 0 36px;
   gap: 20px;
 }
+
+/* ---------- phone layout ---------- */
+.stage--phone .screen-top {
+  gap: 12px;
+}
+.stage--phone .screen-top .logo {
+  width: 40px;
+  height: 40px;
+}
+.stage--phone .solo-setup__decor {
+  display: none;
+}
+.stage--phone .solo-setup__eyebrow {
+  font-size: 12px;
+}
+.stage--phone .solo-setup__title h1 {
+  font-size: clamp(44px, 13vw, 60px);
+}
+.stage--phone .solo-setup__difficulty {
+  gap: 10px;
+}
+.stage--phone .solo-setup__cards {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.stage--phone .diff-card {
+  padding: 14px 16px;
+  gap: 6px;
+}
+.stage--phone .diff-card:hover {
+  transform: none;
+}
+.stage--phone .diff-card__name {
+  font-size: 28px;
+}
+.stage--phone .diff-card__text {
+  font-size: 14px;
+}
+.stage--phone .diff-card__sample {
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.stage--phone .solo-setup__row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.stage--phone .solo-setup__group {
+  gap: 10px;
+}
+.stage--phone .solo-setup__check {
+  height: 40px;
+  padding: 0 4px;
+}
+.stage--phone .solo-setup__bottom {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 4px;
+}
+.stage--phone .solo-setup__start {
+  justify-content: center;
+}

@@ -14,16 +14,8 @@
 }
 
 /* keeps keyboard focus; invisible */
-.solo-play__input {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  border: 0;
-  padding: 0;
-  pointer-events: none;
+.solo-play__phone-actions {
+  display: none;
 }
 
 .solo-play__hud {
@@ -159,4 +151,75 @@
 }
 .solo-play--focus .solo-play__logo {
   opacity: 0;
+}
+
+/* ---------- phone layout: everything above the on-screen keyboard ---------- */
+.stage--phone.solo-play .stage__box {
+  gap: 12px;
+}
+.stage--phone .solo-play__timer {
+  position: fixed;
+  z-index: 5;
+}
+.stage--phone .solo-play__hud {
+  order: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.stage--phone .solo-play__numbers {
+  gap: 20px;
+  align-items: flex-end;
+}
+.stage--phone .solo-play__time {
+  font-size: 64px;
+}
+.stage--phone .solo-play__live {
+  gap: 20px;
+  padding-bottom: 2px;
+}
+.stage--phone .solo-play__val {
+  font-size: 24px;
+}
+.stage--phone .solo-play__lbl {
+  font-size: 11px;
+}
+.stage--phone .solo-play__chips {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stage--phone .solo-play__hint {
+  order: 2;
+  font-size: 14px;
+}
+.stage--phone .solo-play__text {
+  order: 3;
+}
+.stage--phone .solo-play__focus {
+  font-size: 18px;
+}
+.stage--phone .solo-play__phone-actions {
+  order: 4;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.stage--phone .solo-play__phone-actions button {
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 700;
+}
+.stage--phone .solo-play__legend {
+  order: 5;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+}
+.stage--phone .solo-play__keys,
+.stage--phone .solo-play__logo {
+  display: none;
 }

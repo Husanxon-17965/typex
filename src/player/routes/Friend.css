@@ -179,3 +179,71 @@
   font-size: 14px;
   color: var(--muted);
 }
+
+/* ---------- phone layout ---------- */
+.stage--phone .friend__decor {
+  display: none;
+}
+.stage--phone .friend__top .logo {
+  width: 40px;
+  height: 40px;
+}
+.stage--phone .friend__eyebrow {
+  font-size: 12px;
+}
+.stage--phone .friend__title {
+  font-size: clamp(44px, 13vw, 60px);
+}
+.stage--phone .friend__lead {
+  font-size: 16px;
+}
+.stage--phone .friend__cards {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.stage--phone .friend-card {
+  padding: 20px;
+  gap: 14px;
+  min-height: 0;
+}
+.stage--phone .friend-card__title h2 {
+  font-size: 30px;
+}
+.stage--phone .friend-card__icon {
+  width: 38px;
+  height: 38px;
+}
+.stage--phone .friend-card__text {
+  font-size: 15px;
+}
+.stage--phone .friend-card__input {
+  height: 52px;
+  font-size: 17px;
+}
+.stage--phone .friend-card__cta {
+  height: 54px;
+  font-size: 18px;
+}
+.stage--phone .friend-code {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.stage--phone .friend-code__box {
+  width: 100%;
+  height: 60px;
+  font-size: 28px;
+}
+.stage--phone .friend-code__join {
+  grid-column: 1 / -1;
+  height: 54px;
+  justify-content: center;
+}
+.stage--phone .friend__foot {
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+.stage--phone .friend__foot > span:nth-child(even),
+.stage--phone .friend__foot > span:last-child {
+  display: none;
+}

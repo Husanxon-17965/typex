@@ -47,7 +47,7 @@ export function SoloResult() {
       value: slowest ? `${keyLabel(slowest.key)} · ${(slowest.avg / 1000).toFixed(2)}s` : '–',
       hint: slowest ? 'avg time to find it' : 'type a bit longer to see it',
     },
-    { label: 'TESTS TODAY', value: String(r.testsToday), hint: 'on this laptop' },
+    { label: 'TESTS TODAY', value: String(r.testsToday), hint: 'on this device' },
   ];
 
   return (
@@ -119,7 +119,7 @@ export function SoloResult() {
       <section className="solo-result__keys" aria-labelledby="keys-title">
         <div className="solo-result__keys-head">
           <span id="keys-title">Your slowest keys</span>
-          <span>darker purple = slower · train these next</span>
+          <span>darker = slower · train these next</span>
         </div>
         <KeyHeat levels={r.heat} />
       </section>
@@ -134,7 +134,7 @@ export function SoloResult() {
         <ButtonLink to="/" variant="outline" tone="neutral" size="lg" align="start" className="solo-result__btn">
           Back to home
         </ButtonLink>
-        <p className="solo-result__note">Saved on this laptop only. Solo results never go on a leaderboard.</p>
+        <p className="solo-result__note">Saved on this device only. Solo results never go on a leaderboard.</p>
       </div>
       {r.isPb && <Celebrate id={`pb-${r.settings.difficulty}-${r.settings.duration}-${r.settings.lang}-${r.stats.keys}-${r.stats.elapsedMs}`} />}
     </Stage>

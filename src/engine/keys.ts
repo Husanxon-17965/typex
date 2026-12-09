@@ -42,3 +42,24 @@ export function boardKey(ch: string): string | null {
 export function timingKey(ch: string): string {
   return boardKey(ch) ?? ch;
 }
+
+/**
+ * Phone keyboards: they report text through the input field, not key presses (Android sends
+ * "Unidentified" keys, and may rewrite a whole word while it is being composed). The typing field
+ * keeps a short sentinel so Backspace on an "empty" field still registers; each change of its value
+ * becomes Backspaces + typed characters.
+ */
+export const INPUT_SENTINEL = '__';
+
+export interface InputDiff {
+  /** characters removed from the end (each one is a Backspace) */
+  back: number;
+  /** characters added after that, normalised */
+  chars: string[];
+}
+
+export function diffInput(prev: string, next: string): InputDiff {
+  let i = 0;
+  while (i < prev.length && i < next.length && prev[i] === next[i]) i++;
+  return { back: prev.length - i, chars: Array.from(next.slice(i)).map(normalizeChar) };
+}

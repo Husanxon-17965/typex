@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { forwardRef, useImperativeHandle, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import './RaceText.css';
 
 export type CaretTone = 'cyan' | 'purple' | 'teal' | 'ice';
@@ -77,9 +77,12 @@ export const RaceText = forwardRef<RaceTextHandle, RaceTextProps>(function RaceT
   useLayoutEffect(() => {
     const me = meRef.current;
     const inner = innerRef.current;
-    if (!me || !inner) return;
-    const line = Math.round(me.offsetTop / LINE);
-    inner.style.transform = `translateY(${-Math.max(0, line - 1) * LINE}px)`;
+    const box = boxRef.current;
+    if (!me || !inner || !box) return;
+    // line height from CSS (phones use a smaller one)
+    const lh = parseFloat(getComputedStyle(box).lineHeight) || LINE;
+    const line = Math.round(me.offsetTop / lh);
+    inner.style.transform = `translateY(${-Math.max(0, line - 1) * lh}px)`;
   });
 
   // Segment boundaries: every caret position plus the end of the current character.
@@ -169,7 +172,7 @@ export const RaceText = forwardRef<RaceTextHandle, RaceTextProps>(function RaceT
   }
 
   return (
-    <p ref={boxRef} className="rt" style={{ height: lines * LINE }} aria-label="Text to type">
+    <p ref={boxRef} className="rt" style={{ '--rt-lines': lines } as CSSProperties} aria-label="Text to type">
       <span ref={innerRef} className="rt-inner">
         {parts}
       </span>

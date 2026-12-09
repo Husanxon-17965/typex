@@ -2,7 +2,9 @@ import { useEffect, useReducer, useRef, useState, type RefObject } from 'react';
 import { serverNow } from '../../firebase/clock';
 import { TypingSession } from '../../engine/typing';
 import type { RaceTextHandle } from './RaceText';
-import { useTypingKeys } from './useTypingKeys';
+import { INPUT_SENTINEL } from '../../engine/keys';
+import { useTypingFocus } from './useTypingFocus';
+import { isTouchTyping, TYPING_INPUT_ATTR, useTypingKeys } from './useTypingKeys';
 
 const TICK_MS = 100;
 const WRITE_EVERY_MS = 200; // max 5 progress writes per second
@@ -56,8 +58,11 @@ export interface RaceTyping {
   error: boolean;
   textRef: RefObject<RaceTextHandle | null>;
   inputRef: RefObject<HTMLInputElement | null>;
+  /** keys reach the game (window focused; on phones also the keyboard open) */
   windowFocused: boolean;
-  refocus: () => void;
+  refocus: (e?: { preventDefault: () => void }) => void;
+  /** "Click here to focus" / "Tap here to type" */
+  focusLabel: string;
 }
 
 /**
@@ -73,9 +78,9 @@ export function useRaceTyping({ text, durationMs, startAt, canRace, write }: Rac
   });
   const [, rerender] = useReducer((n: number) => n + 1, 0);
   const [errorAt, setErrorAt] = useState<number | null>(null);
-  const [windowFocused, setWindowFocused] = useState(true);
   const textRef = useRef<RaceTextHandle>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const focus = useTypingFocus(inputRef);
   const writeRef = useRef(write);
   writeRef.current = write;
   const sent = useRef({ at: 0, keys: -1, pos: -1, final: false });
@@ -155,18 +160,6 @@ export function useRaceTyping({ text, durationMs, startAt, canRace, write }: Rac
     return () => window.clearTimeout(id);
   }, [errorAt]);
 
-  useEffect(() => {
-    const onBlur = () => setWindowFocused(false);
-    const onFocus = () => setWindowFocused(true);
-    window.addEventListener('blur', onBlur);
-    window.addEventListener('focus', onFocus);
-    inputRef.current?.focus();
-    return () => {
-      window.removeEventListener('blur', onBlur);
-      window.removeEventListener('focus', onFocus);
-    };
-  }, []);
-
   return {
     session,
     now,
@@ -175,23 +168,27 @@ export function useRaceTyping({ text, durationMs, startAt, canRace, write }: Rac
     error: errorAt !== null,
     textRef,
     inputRef,
-    windowFocused,
-    refocus: () => {
-      inputRef.current?.focus();
-      setWindowFocused(true);
-    },
+    windowFocused: focus.focused,
+    refocus: focus.refocus,
+    focusLabel: focus.label,
   };
 }
 
 /** Hidden input that holds keyboard focus (blocks autocorrect / IME suggestions). */
 export function TypingInput({ inputRef }: { inputRef: RefObject<HTMLInputElement | null> }) {
+  // Phones: uncontrolled, the on-screen keyboard writes into it (useTypingKeys reads the changes).
+  // Laptops: always empty, keys are read from key presses.
+  const [touch] = useState(isTouchTyping);
+  const value = touch ? { defaultValue: INPUT_SENTINEL } : { value: '', onChange: () => undefined };
   return (
     <input
       ref={inputRef}
       className="typing-input"
       aria-label="Typing input"
-      value=""
-      onChange={() => undefined}
+      {...{ [TYPING_INPUT_ATTR]: '' }}
+      {...value}
+      inputMode="text"
+      enterKeyHint="done"
       autoComplete="off"
       autoCorrect="off"
       autoCapitalize="off"
@@ -204,8 +201,8 @@ export function TypingInput({ inputRef }: { inputRef: RefObject<HTMLInputElement
 export function FocusOverlay({ race }: { race: RaceTyping }) {
   if (!race.session || race.over || race.windowFocused) return null;
   return (
-    <button type="button" className="typing-focus" onClick={race.refocus}>
-      Click here to focus
+    <button type="button" className="typing-focus" onClick={() => race.refocus()}>
+      {race.focusLabel}
     </button>
   );
 }

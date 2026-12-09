@@ -308,3 +308,109 @@
 .home__key {
   color: var(--text);
 }
+
+/* ---------- phone layout ---------- */
+.mode-card__phone-note {
+  display: none;
+}
+.stage--phone .home__ring {
+  right: -420px;
+  top: -380px;
+  opacity: 0.25;
+}
+.stage--phone .home__bars {
+  display: none;
+}
+.stage--phone .home__top {
+  height: auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+.stage--phone .home__brand {
+  gap: 10px;
+}
+.stage--phone .home__brand .logo {
+  width: 44px;
+  height: 44px;
+}
+.stage--phone .home__wordmark {
+  font-size: 24px;
+}
+.stage--phone .home__tagline {
+  font-size: 13px;
+}
+.stage--phone .home__meta {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.stage--phone .home__name {
+  justify-content: space-between;
+}
+.stage--phone .home__name input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+.stage--phone .home__best {
+  align-self: flex-start;
+}
+.stage--phone .home__hero {
+  margin-top: 6px;
+}
+.stage--phone .home__eyebrow {
+  font-size: 12px;
+}
+.stage--phone .home__title {
+  margin-top: 8px;
+  font-size: clamp(44px, 14vw, 64px);
+}
+.stage--phone .home__biglogo {
+  display: none;
+}
+.stage--phone .home__modes {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.stage--phone .mode-card {
+  padding: 20px;
+  gap: 12px;
+}
+.stage--phone .mode-card:hover,
+.stage--phone .mode-card:focus-within {
+  transform: none;
+}
+.stage--phone .mode-card__title {
+  font-size: 38px;
+}
+.stage--phone .mode-card__icon {
+  width: 36px;
+  height: 36px;
+}
+.stage--phone .mode-card__text {
+  font-size: 15px;
+}
+.stage--phone .mode-card__off {
+  height: 54px;
+  font-size: 15px;
+}
+.stage--phone .mode-card--phone-off .mode-card__cta,
+.stage--phone .mode-card--phone-off .mode-card__off {
+  display: none;
+}
+.stage--phone .mode-card--phone-off .mode-card__phone-note {
+  display: flex;
+  margin-top: auto;
+  min-height: 54px;
+  border-radius: 16px;
+  border: 1px dashed var(--mode-border);
+  align-items: center;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--mode);
+}
+.stage--phone .home__foot {
+  display: none;
+}

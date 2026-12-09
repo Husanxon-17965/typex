@@ -16,7 +16,7 @@ export function useOnlineUser(): User {
   return user;
 }
 
-function Notice({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
+export function Notice({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
   return (
     <Stage label={title}>
       <div className="online-notice__top">

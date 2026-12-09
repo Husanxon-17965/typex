@@ -7,6 +7,8 @@ import { TypingSession, type LiveStats } from '../../engine/typing';
 import { loadBest, loadSoloSettings, settingsKey, type SoloSettings } from '../../lib/soloStore';
 import { Chip, Kbd, Logo, Stage, cx } from '../../ui';
 import { RaceText, type OtherCaret, type RaceTextHandle } from '../components/RaceText';
+import { TypingInput } from '../components/useRaceTyping';
+import { useTypingFocus } from '../components/useTypingFocus';
 import { useTypingKeys } from '../components/useTypingKeys';
 import { DIFFICULTY_LABEL } from '../solo/labels';
 import { finishSoloRun, saveLastResult } from '../solo/soloResult';
@@ -35,12 +37,12 @@ export function SoloPlay() {
   const [session, setSession] = useState(() => newSession(settings));
   const [, rerender] = useReducer((n: number) => n + 1, 0);
   const [errorAt, setErrorAt] = useState<number | null>(null);
-  const [windowFocused, setWindowFocused] = useState(true);
   const [hud, setHud] = useState<LiveStats>(() => session.live(0));
   const hudAt = useRef(0);
   const finished = useRef(false);
   const textRef = useRef<RaceTextHandle>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const focus = useTypingFocus(inputRef);
 
   const now = performance.now();
 
@@ -127,19 +129,6 @@ export function SoloPlay() {
     return () => window.clearTimeout(id);
   }, [errorAt]);
 
-  // "click to focus" when the window loses focus
-  useEffect(() => {
-    const onBlur = () => setWindowFocused(false);
-    const onFocus = () => setWindowFocused(true);
-    window.addEventListener('blur', onBlur);
-    window.addEventListener('focus', onFocus);
-    inputRef.current?.focus();
-    return () => {
-      window.removeEventListener('blur', onBlur);
-      window.removeEventListener('focus', onFocus);
-    };
-  }, []);
-
   const elapsed = session.elapsed(now);
   const timeLeft = started ? hud.timeLeftMs : session.durationMs;
   const secondsLeft = Math.ceil(Math.max(0, session.durationMs - elapsed) / 1000);
@@ -157,17 +146,7 @@ export function SoloPlay() {
         </div>
       }
     >
-      <input
-        ref={inputRef}
-        className="solo-play__input"
-        aria-label="Typing input"
-        value=""
-        onChange={() => undefined}
-        autoComplete="off"
-        autoCorrect="off"
-        autoCapitalize="off"
-        spellCheck={false}
-      />
+      <TypingInput inputRef={inputRef} />
 
       <div className="solo-play__hud">
         <div className="solo-play__numbers">
@@ -198,7 +177,7 @@ export function SoloPlay() {
         </div>
       )}
 
-      <div className="solo-play__text" onMouseDown={() => inputRef.current?.focus()} onContextMenu={(e) => e.preventDefault()}>
+      <div className="solo-play__text" onMouseDown={focus.refocus} onContextMenu={(e) => e.preventDefault()}>
         <RaceText
           ref={textRef}
           text={session.text}
@@ -208,16 +187,9 @@ export function SoloPlay() {
           idle={!started}
           others={others}
         />
-        {!windowFocused && (
-          <button
-            type="button"
-            className="solo-play__focus"
-            onClick={() => {
-              inputRef.current?.focus();
-              setWindowFocused(true);
-            }}
-          >
-            Click here to focus
+        {!focus.focused && (
+          <button type="button" className="solo-play__focus" onClick={() => focus.refocus()}>
+            {focus.label}
           </button>
         )}
       </div>
@@ -237,6 +209,16 @@ export function SoloPlay() {
           <span className="legend-x">x</span>
           wrong letter: <Kbd>Backspace</Kbd> to fix it, or keep going
         </span>
+      </div>
+
+      {/* phones have no Tab / Esc keys */}
+      <div className="solo-play__phone-actions" onMouseDown={(e) => e.preventDefault()}>
+        <button type="button" onClick={() => navigate('/solo')}>
+          ← Setup
+        </button>
+        <button type="button" onClick={restart}>
+          Restart
+        </button>
       </div>
 
       <div className="solo-play__keys fades">

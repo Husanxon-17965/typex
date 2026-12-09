@@ -27,3 +27,22 @@
   font-size: 22px;
   color: var(--text-2);
 }
+
+/* phone layout */
+.stage--phone .online-notice__top {
+  gap: 12px;
+}
+.stage--phone .online-notice__top .logo {
+  width: 40px;
+  height: 40px;
+}
+.stage--phone .online-notice__eyebrow {
+  font-size: 12px;
+}
+.stage--phone .online-notice__title {
+  font-size: clamp(44px, 13vw, 60px);
+}
+.stage--phone .online-notice__text {
+  margin-top: 12px;
+  font-size: 17px;
+}

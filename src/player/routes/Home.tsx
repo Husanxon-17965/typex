@@ -15,13 +15,15 @@ interface ModeCardProps {
   cta: string;
   to: string;
   disabledNote?: string;
+  /** shown instead of the button on phones (mode not playable there) */
+  phoneNote?: string;
 }
 
 const BUTTON_TONE: Record<ModeCardProps['tone'], ButtonTone> = { cyan: 'cyan', teal: 'teal', purple: 'purple' };
 
-function ModeCard({ tone, eyebrow, title, icon, text, tags, cta, to, disabledNote }: ModeCardProps) {
+function ModeCard({ tone, eyebrow, title, icon, text, tags, cta, to, disabledNote, phoneNote }: ModeCardProps) {
   return (
-    <section className={`mode-card mode-card--${tone}`} aria-labelledby={`mode-${tone}-title`}>
+    <section className={`mode-card mode-card--${tone}${phoneNote ? ' mode-card--phone-off' : ''}`} aria-labelledby={`mode-${tone}-title`}>
       <div className="mode-card__head">
         <div>
           <div className="mode-card__eyebrow">{eyebrow}</div>
@@ -47,6 +49,11 @@ function ModeCard({ tone, eyebrow, title, icon, text, tags, cta, to, disabledNot
         <ButtonLink to={to} tone={BUTTON_TONE[tone]} size="lg" align="between" block icon="arrowRight" className="mode-card__cta">
           {cta}
         </ButtonLink>
+      )}
+      {phoneNote && (
+        <div className="mode-card__phone-note" role="note">
+          {phoneNote}
+        </div>
       )}
     </section>
   );
@@ -157,6 +164,7 @@ export function Home() {
           cta="Connect as cup station"
           to="/station"
           disabledNote={offlineNote}
+          phoneNote="Played on the two laptops at the DAY X stand"
         />
       </div>
 

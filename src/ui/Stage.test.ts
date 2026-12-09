@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fitScale, stageLayout } from './Stage';
+import { fitScale, isPhoneLayout, stageLayout } from './Stage';
 
 describe('fitScale', () => {
   it('is 1 at the design size', () => {
@@ -18,7 +18,7 @@ describe('fitScale', () => {
 
 describe('stageLayout', () => {
   it('is exactly the design at 1440×900', () => {
-    expect(stageLayout(1440, 900)).toEqual({ scale: 1, width: 1440, height: 900, extraX: 0, extraY: 0 });
+    expect(stageLayout(1440, 900)).toEqual({ phone: false, scale: 1, width: 1440, height: 900, extraX: 0, extraY: 0 });
   });
 
   it('always fills the whole viewport', () => {
@@ -44,5 +44,33 @@ describe('stageLayout', () => {
     const tall = stageLayout(1280, 1024);
     expect(tall.extraX).toBe(0);
     expect(tall.extraY).toBeGreaterThan(0);
+  });
+});
+
+describe('isPhoneLayout', () => {
+  it('phones and small tablets, portrait or landscape, get the phone layout', () => {
+    for (const [vw, vh] of [
+      [390, 844],
+      [360, 740],
+      [844, 390],
+      [768, 1024],
+      [915, 412],
+    ] as const) {
+      expect(isPhoneLayout(vw, vh)).toBe(true);
+      expect(stageLayout(vw, vh)).toMatchObject({ phone: true, scale: 1, width: vw, height: vh });
+    }
+  });
+
+  it('laptops keep the scaled design canvas', () => {
+    for (const [vw, vh] of [
+      [1440, 900],
+      [1366, 657],
+      [1280, 720],
+      [1024, 768],
+      [1920, 960],
+    ] as const) {
+      expect(isPhoneLayout(vw, vh)).toBe(false);
+    }
+    expect(isPhoneLayout(0, 0)).toBe(false);
   });
 });

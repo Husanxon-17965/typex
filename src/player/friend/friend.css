@@ -647,3 +647,271 @@
   font-size: 14px;
   color: var(--faint);
 }
+
+/* ---------- phone layout ---------- */
+.stage--phone .room-top {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.stage--phone .room-top__left {
+  gap: 10px;
+}
+.stage--phone .room-top .logo {
+  width: 40px;
+  height: 40px;
+}
+.stage--phone .room-top__title {
+  font-size: 18px;
+}
+.stage--phone .room-top__status {
+  font-size: 13px;
+}
+
+/* lobby */
+.stage--phone .lobby__left,
+.stage--phone .lobby__right {
+  gap: 14px;
+}
+.stage--phone .lobby-code {
+  padding: 18px;
+  gap: 12px;
+}
+.stage--phone .lobby-code__code {
+  font-size: clamp(56px, 18vw, 80px);
+}
+.stage--phone .lobby-code__btn {
+  height: 48px;
+  font-size: 14px;
+  padding: 0 10px;
+}
+.stage--phone .lobby-settings {
+  padding: 16px;
+}
+.stage--phone .lobby-settings__row {
+  flex-wrap: wrap;
+}
+.stage--phone .lobby__players-title {
+  font-size: 28px;
+}
+.stage--phone .lobby__players-head {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.stage--phone .lobby__seats {
+  gap: 10px;
+}
+.stage--phone .seat {
+  min-height: 96px;
+  padding: 14px;
+  gap: 6px;
+}
+.stage--phone .seat--me {
+  padding: 13px;
+}
+.stage--phone .seat__row {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+.stage--phone .seat__name {
+  font-size: 30px;
+}
+.stage--phone .seat__sub {
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.stage--phone .seat__free-title {
+  font-size: 14px;
+}
+.stage--phone .seat--free {
+  font-size: 13px;
+}
+.stage--phone .lobby-actions {
+  margin-top: 0;
+  padding: 16px;
+}
+.stage--phone .lobby-actions__row {
+  grid-template-columns: minmax(0, 1fr);
+}
+.stage--phone .lobby-ready,
+.stage--phone .lobby-start {
+  height: 56px;
+  font-size: 17px;
+}
+
+/* race: text right under the timer (above the on-screen keyboard), lanes below it */
+.stage--phone.race .stage__box {
+  gap: 12px;
+}
+.stage--phone .race__top {
+  align-items: center;
+  gap: 10px;
+}
+.stage--phone .race__info {
+  gap: 10px;
+  font-size: 13px;
+  min-width: 0;
+}
+.stage--phone .race__info .logo {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.stage--phone .race__timer {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex: none;
+}
+.stage--phone .race__timer-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+.stage--phone .race__timer-val {
+  font-size: 44px;
+}
+.stage--phone .race__status {
+  order: 2;
+  font-size: 14px;
+  text-align: left;
+}
+.stage--phone .race__status--over {
+  font-size: 16px;
+}
+.stage--phone .race__text {
+  order: 3;
+}
+.stage--phone .race-lanes {
+  order: 4;
+  padding: 12px 14px;
+  gap: 10px;
+  border-radius: 16px;
+}
+.stage--phone .race-lane {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 4px 10px;
+}
+.stage--phone .race-lane > :nth-child(3) {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.stage--phone .race-lane__place {
+  font-size: 18px;
+}
+.stage--phone .race-lane__name,
+.stage--phone .race-lane__wpm {
+  font-size: 15px;
+}
+.stage--phone .race__foot {
+  order: 5;
+  font-size: 13px;
+}
+.stage--phone .race__foot > span:last-child,
+.stage--phone .race__foot-left > span:last-child {
+  display: none;
+}
+
+/* results */
+.stage--phone .results__bit {
+  display: none;
+}
+.stage--phone .results__head {
+  margin-top: 4px;
+}
+.stage--phone .results__eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.25em;
+}
+.stage--phone .results__title {
+  /* the laptop size is set inline from the name length */
+  font-size: clamp(48px, 16vw, 72px) !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.stage--phone .podium {
+  gap: 8px;
+  margin-top: 8px;
+}
+.stage--phone .podium__col {
+  gap: 8px;
+}
+.stage--phone .podium__name {
+  font-size: 22px;
+}
+.stage--phone .podium__name--first {
+  font-size: 26px;
+}
+.stage--phone .podium__stats {
+  font-size: 12px;
+}
+.stage--phone .podium__block {
+  /* inline heights are for the laptop canvas */
+  height: auto !important;
+  padding: 14px 0;
+  border-radius: 14px 14px 0 0;
+}
+.stage--phone .podium__col:nth-child(1) .podium__block {
+  min-height: 90px;
+}
+.stage--phone .podium__col:nth-child(2) .podium__block {
+  min-height: 120px;
+}
+.stage--phone .podium__col:nth-child(3) .podium__block {
+  min-height: 70px;
+}
+.stage--phone .podium--1 .podium__col .podium__block {
+  min-height: 110px;
+}
+.stage--phone .podium__place {
+  font-size: 40px;
+}
+.stage--phone .podium__place--first {
+  font-size: 52px;
+}
+.stage--phone .podium__score {
+  font-size: 12px;
+}
+.stage--phone .podium__floor {
+  margin-top: -18px;
+}
+.stage--phone .results__rest {
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 13px;
+}
+.stage--phone .results__actions {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.stage--phone .results__rematch {
+  grid-column: 1 / -1;
+  height: 56px;
+  font-size: 17px;
+}
+.stage--phone .results__btn {
+  height: 50px;
+  font-size: 15px;
+  padding: 0 10px;
+}
+.stage--phone .results__note {
+  font-size: 13px;
+}
+
+/* name prompt + notices */
+.stage--phone .room-name {
+  width: auto;
+  flex-direction: column;
+  gap: 10px;
+}
+.stage--phone .room-name__input {
+  flex: none;
+  height: 54px;
+}
+.stage--phone .room-name .btn {
+  justify-content: center;
+}
+.stage--phone .room-notice__actions {
+  margin-top: 20px;
+  flex-direction: column;
+}

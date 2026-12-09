@@ -1,10 +1,12 @@
 /* Race text – design 03/07/13: JetBrains Mono 38px, line-height 64px. */
 .rt {
+  --rt-line: 64px;
   margin: 0;
   overflow: hidden;
+  height: calc(var(--rt-lines, 4) * var(--rt-line));
   font-family: var(--font-mono);
   font-size: 38px;
-  line-height: 64px;
+  line-height: var(--rt-line);
   color: var(--upcoming);
   white-space: pre-wrap;
   word-break: normal;
@@ -121,4 +123,39 @@
   color: var(--text);
   font-size: 22px;
   font-weight: 700;
+}
+/* iOS zooms the page into fields with text under 16px */
+.typing-input {
+  font-size: 16px;
+}
+.stage--phone .typing-input,
+.stage--phone .stage__box > .typing-input {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* phones: smaller text, same look (caret scales with the line) */
+.stage--phone .rt {
+  --rt-line: 38px;
+  font-size: 22px;
+  text-underline-offset: 5px;
+}
+.stage--phone .rt-wrong {
+  text-underline-offset: 5px;
+}
+.stage--phone .rt-caret {
+  top: 6px;
+  width: 2px;
+  height: 26px;
+}
+.stage--phone .rt-tag {
+  top: -16px;
+  font-size: 10px;
+  line-height: 12px;
+}
+.stage--phone .typing-focus {
+  font-size: 18px;
 }

@@ -9,7 +9,18 @@ export function fitScale(viewportW: number, viewportH: number, w = STAGE_W, h = 
   return Math.min(viewportW / w, viewportH / h);
 }
 
+/**
+ * Phones, small tablets and landscape phones get a scrolling one-column layout instead of the
+ * scaled 1440×900 canvas (which would be far too small to read there). Laptops never do.
+ */
+export function isPhoneLayout(viewportW: number, viewportH: number): boolean {
+  if (viewportW <= 0 || viewportH <= 0) return false;
+  return viewportW < 900 || viewportH < 500;
+}
+
 export interface StageLayout {
+  /** true: phone layout (no zoom, page scrolls, screens restyle via `.stage--phone`) */
+  phone: boolean;
   scale: number;
   /** Canvas size in design pixels (always ≥ 1440×900, fills the whole viewport). */
   width: number;
@@ -25,10 +36,14 @@ export interface StageLayout {
  * keep the header at the top and the footer at the bottom).
  */
 export function stageLayout(viewportW: number, viewportH: number): StageLayout {
+  if (isPhoneLayout(viewportW, viewportH)) {
+    return { phone: true, scale: 1, width: viewportW, height: viewportH, extraX: 0, extraY: 0 };
+  }
   const scale = fitScale(viewportW, viewportH);
   const width = viewportW > 0 ? viewportW / scale : STAGE_W;
   const height = viewportH > 0 ? viewportH / scale : STAGE_H;
   return {
+    phone: false,
     scale,
     width,
     height,
@@ -47,6 +62,11 @@ function useStageLayout(): StageLayout {
     return () => window.removeEventListener('resize', onResize);
   }, []);
   return layout;
+}
+
+/** true while the window gets the phone layout (follows resizes and rotation) */
+export function usePhoneLayout(): boolean {
+  return useStageLayout().phone;
 }
 
 interface StageProps {
@@ -69,7 +89,22 @@ interface StageProps {
  * - CSS `zoom` (not transform) so text and images are rendered sharp at every size.
  */
 export function Stage({ children, backdrop, className, label }: StageProps) {
-  const { scale, width, height, extraX, extraY } = useStageLayout();
+  const { phone, scale, width, height, extraX, extraY } = useStageLayout();
+  const classes = ['stage', phone && 'stage--phone', className].filter(Boolean).join(' ');
+  if (phone) {
+    return (
+      <div className="stage-viewport stage-viewport--phone">
+        <main className={classes} aria-label={label}>
+          {backdrop && (
+            <div className="stage__backdrop" aria-hidden="true">
+              {backdrop}
+            </div>
+          )}
+          <div className="stage__box">{children}</div>
+        </main>
+      </div>
+    );
+  }
   const style = {
     zoom: scale,
     width,
@@ -79,7 +114,7 @@ export function Stage({ children, backdrop, className, label }: StageProps) {
   } as CSSProperties;
   return (
     <div className="stage-viewport">
-      <main className={className ? `stage ${className}` : 'stage'} aria-label={label} style={style}>
+      <main className={classes} aria-label={label} style={style}>
         {backdrop && (
           <div className="stage__backdrop" aria-hidden="true">
             {backdrop}
