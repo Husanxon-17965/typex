@@ -35,7 +35,8 @@ export function onMutedChange(cb: (muted: boolean) => void): () => void {
   return () => listeners.delete(cb);
 }
 
-function audio(): AudioContext | null {
+/** The shared AudioContext (null where Web Audio is missing). Also used by the background music. */
+export function audio(): AudioContext | null {
   if (typeof window === 'undefined') return null;
   const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctor) return null;
@@ -50,11 +51,26 @@ function audio(): AudioContext | null {
   return ctx;
 }
 
+let unlocked = false;
+const unlockListeners = new Set<() => void>();
+
+/** True once the user has clicked or pressed a key (browsers block sound before that). */
+export function isAudioUnlocked(): boolean {
+  return unlocked;
+}
+
+export function onAudioUnlock(cb: () => void): () => void {
+  unlockListeners.add(cb);
+  return () => unlockListeners.delete(cb);
+}
+
 /** Call once at startup: unlocks audio on the first user gesture. */
 export function unlockAudioOnGesture(): void {
   if (typeof window === 'undefined') return;
   const unlock = () => {
     audio();
+    unlocked = true;
+    for (const l of unlockListeners) l();
     window.removeEventListener('keydown', unlock);
     window.removeEventListener('pointerdown', unlock);
   };

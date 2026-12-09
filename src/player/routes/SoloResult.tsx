@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
+import { useBackgroundMusic } from '../../lib/music';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { ButtonLink, Chip, Icon, Logo, Stage } from '../../ui';
+import { BackLink, ButtonLink, Chip, Icon, Logo, Stage } from '../../ui';
 import { Celebrate } from '../components/Celebrate';
 import { KeyHeat } from '../components/KeyHeat';
 import { SpeedChart } from '../components/SpeedChart';
@@ -14,6 +15,7 @@ function keyLabel(k: string): string {
 
 /** Screen 04 – solo result. */
 export function SoloResult() {
+  useBackgroundMusic();
   const navigate = useNavigate();
   const r = useMemo(loadLastResult, []);
 
@@ -52,6 +54,9 @@ export function SoloResult() {
     <Stage className="solo-result" label="Solo result">
       <header className="solo-result__top">
         <div className="solo-result__brand">
+          <BackLink to="/" icon="home">
+            Home
+          </BackLink>
           <Logo size={44} glow="soft" />
           <span>Solo practice · result</span>
         </div>

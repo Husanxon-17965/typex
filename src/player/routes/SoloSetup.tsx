@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { useBackgroundMusic } from '../../lib/music';
 import { useNavigate } from 'react-router-dom';
 import { DIFFICULTIES, type Difficulty, type Lang } from '../../content/texts';
 import { loadSoloSettings, saveSoloSettings, SOLO_DURATIONS, type SoloSettings } from '../../lib/soloStore';
@@ -36,6 +37,7 @@ const INFO: Record<Difficulty, DifficultyInfo> = {
 
 /** Screen 02 – solo setup. Selections are remembered; Enter starts. */
 export function SoloSetup() {
+  useBackgroundMusic();
   const navigate = useNavigate();
   const [settings, setSettings] = useState<SoloSettings>(loadSoloSettings);
   const cardRefs = useRef<Array<HTMLButtonElement | null>>([]);

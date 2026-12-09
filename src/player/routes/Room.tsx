@@ -78,11 +78,15 @@ function JoinedRoom({ room, uid }: { room: RoomData; uid: string }) {
     navigate('/friend');
     void leaveRoom(room, uid).catch(() => undefined);
   };
+  const onHome = () => {
+    navigate('/');
+    void leaveRoom(room, uid).catch(() => undefined);
+  };
   if (room.phase === 'countdown' || room.phase === 'running') {
     return <Race key={room.raceNo} room={room} uid={uid} />;
   }
   if (room.phase === 'results' && room.results.length > 0) {
-    return <Results room={room} uid={uid} onLeave={onLeave} />;
+    return <Results room={room} uid={uid} onLeave={onLeave} onHome={onHome} />;
   }
   return <Lobby room={room} uid={uid} autoStartAt={autoStartAt} onLeave={onLeave} />;
 }

@@ -50,6 +50,28 @@ const PATHS = {
       <path d="M16 9.5l5 5M21 9.5l-5 5" />
     </>
   ),
+  music: (
+    <>
+      <path d="M9 17.5V6l11-2v11.5" />
+      <circle cx="6.5" cy="17.5" r="2.5" />
+      <circle cx="17.5" cy="15.5" r="2.5" />
+    </>
+  ),
+  musicOff: (
+    <>
+      <path d="M9 17.5V6l11-2v11.5" />
+      <circle cx="6.5" cy="17.5" r="2.5" />
+      <circle cx="17.5" cy="15.5" r="2.5" />
+      <path d="M3.5 3.5l17 17" />
+    </>
+  ),
+  home: (
+    <>
+      <path d="M4 11l8-6.5 8 6.5" />
+      <path d="M6.5 9.5V19.5h11V9.5" />
+      <path d="M10 19.5v-5h4v5" />
+    </>
+  ),
   // filled shapes
   star: (
     <path

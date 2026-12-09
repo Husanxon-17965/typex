@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { SoundControls } from './components/MuteButton';
 import { Home } from './routes/Home';
 import { Kit } from './routes/Kit';
 import { SoloPlay } from './routes/SoloPlay';
@@ -43,6 +44,7 @@ export function App() {
   return (
     <HashRouter>
       <PlayerRoutes />
+      <SoundControls />
     </HashRouter>
   );
 }

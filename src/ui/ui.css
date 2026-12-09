@@ -616,3 +616,6 @@ button.back-pill {
 .mute-btn[aria-pressed='true'] {
   color: var(--faint);
 }
+.mute-btn--music {
+  left: 52px;
+}

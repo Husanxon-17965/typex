@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
+import { useBackgroundMusic } from '../../lib/music';
 import { isOnlineConfigured } from '../../firebase/config';
 import { cleanName, loadName, loadOverallBestWpm, NAME_MAX, saveName } from '../../lib/storage';
 import { ButtonLink, Chip, DecorBars, Icon, Logo, Ring, Stage, type ButtonTone, type IconName } from '../../ui';
@@ -56,6 +57,7 @@ function Key({ children }: { children: ReactNode }) {
 }
 
 export function Home() {
+  useBackgroundMusic();
   const [name, setName] = useState(loadName);
   const best = useMemo(loadOverallBestWpm, []);
   const online = useMemo(() => isOnlineConfigured(), []);

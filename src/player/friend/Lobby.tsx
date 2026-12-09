@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useBackgroundMusic } from '../../lib/music';
 import { useConnectionLost, useServerNow } from '../../firebase/hooks';
 import { removePlayer, saveSettings, setPlayerFlags, startRace } from '../../realtime/rooms';
 import {
@@ -108,6 +109,7 @@ interface LobbyProps {
 
 /** Screen 06 – lobby: code, invite, host settings, seats, ready, start. */
 export function Lobby({ room, uid, autoStartAt, onLeave }: LobbyProps) {
+  useBackgroundMusic();
   const now = useServerNow(250);
   const [copied, setCopied] = useState<'idle' | 'ok' | 'failed'>('idle');
   const me = playerOf(room, uid);

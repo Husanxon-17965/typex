@@ -1,4 +1,5 @@
 import { useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { useBackgroundMusic } from '../../lib/music';
 import { useNavigate } from 'react-router-dom';
 import { cleanName, loadName, saveName } from '../../lib/storage';
 import { withTimeout } from '../../lib/timeout';
@@ -11,6 +12,7 @@ import './Friend.css';
 
 /** Screen 05 – create a room or join one with a code. */
 export function Friend() {
+  useBackgroundMusic();
   const user = useOnlineUser();
   const navigate = useNavigate();
   const [name, setName] = useState(loadName);

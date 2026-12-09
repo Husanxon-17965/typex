@@ -1,6 +1,7 @@
 import { setPhase, setPlayerFlags } from '../../realtime/rooms';
+import { useBackgroundMusic } from '../../lib/music';
 import { playerOf, rematchState, seatTone, seriesEntries, type Room, type RoomResult } from '../../rooms/room';
-import { Button, Logo, Stage, buttonClass, cx } from '../../ui';
+import { Button, Icon, Logo, Stage, buttonClass, cx } from '../../ui';
 import { Celebrate } from '../components/Celebrate';
 
 /** Podium column order: 2nd, 1st, 3rd (fewer players: just those). */
@@ -22,10 +23,13 @@ interface ResultsProps {
   room: Room;
   uid: string;
   onLeave: () => void;
+  /** Leave the room and go to the home screen. */
+  onHome: () => void;
 }
 
 /** Screen 08 – podium, series, rematch. */
-export function Results({ room, uid, onLeave }: ResultsProps) {
+export function Results({ room, uid, onLeave, onHome }: ResultsProps) {
+  useBackgroundMusic();
   const results = room.results;
   const winners = results.filter((r) => r.place === 1);
   const tie = winners.length > 1;
@@ -55,6 +59,10 @@ export function Results({ room, uid, onLeave }: ResultsProps) {
     >
       <div className="race__top">
         <div className="race__info">
+          <button type="button" className="back-pill" onClick={onHome}>
+            <Icon name="home" size={16} strokeWidth={2} />
+            Home
+          </button>
           <Logo size={44} glow="soft" />
           <span>
             Room <b className="race__code">{room.code}</b> · race {room.raceNo} finished
