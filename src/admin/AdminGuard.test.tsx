@@ -12,6 +12,12 @@ vi.mock('./session', () => ({
 vi.mock('../firebase/hooks', () => ({
   useClockSync: () => ({ offset: 0, estimate: null }),
   useConnectionLost: () => false,
+  useServerNow: () => 0,
+}));
+vi.mock('../realtime/hooks', () => ({
+  useLive: () => null,
+  useStations: () => ({}),
+  useCupConfig: () => null,
 }));
 vi.mock('../realtime/presence', () => ({ startAdminPresence: () => () => undefined }));
 vi.mock('../firebase/app', () => ({ getFirebase: () => null }));
@@ -42,5 +48,12 @@ describe('admin guard', () => {
     renderAt('/stations');
     expect(screen.getByText('Signed in as admin')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Which laptops are playing?' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Make a code' })).toBeInTheDocument();
+  });
+  it('the live page without a duel offers a test duel', () => {
+    session = { status: 'admin', user: { uid: 'boss' } as never };
+    renderAt('/live');
+    expect(screen.getByRole('heading', { name: 'No duel running' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Load test duel' })).toBeInTheDocument();
   });
 });

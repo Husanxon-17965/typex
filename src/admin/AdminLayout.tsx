@@ -2,9 +2,11 @@ import { useEffect } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { signOutUser } from '../firebase/auth';
 import { useClockSync, useConnectionLost } from '../firebase/hooks';
+import { useLive } from '../realtime/hooks';
 import { startAdminPresence } from '../realtime/presence';
 import { ConnectionBanner, Sidebar, type SidebarItem } from '../ui';
 import { StationsMini } from './components/StationsMini';
+import { useLiveReferee } from './live/useLiveReferee';
 import { useAdminSession } from './session';
 
 export const ADMIN_NAV: ReadonlyArray<SidebarItem> = [
@@ -29,6 +31,7 @@ function SignedIn() {
 function AdminOnline({ uid }: { uid: string }) {
   const lost = useConnectionLost();
   useClockSync(uid);
+  useLiveReferee(useLive());
   useEffect(() => startAdminPresence(), []);
   return <ConnectionBanner visible={lost} />;
 }

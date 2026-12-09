@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
+import type { Live, Seat, Station } from '../cup/live';
 import type { Room } from '../rooms/room';
+import { watchLive } from './live';
+import { watchCupConfig, watchStations, type CupConfig } from './stations';
 import { startPlayerPresence, watchAdminOnline, watchOnlinePlayers, type OnlinePlayer } from './presence';
 import { keepRoomPresence, watchRoom } from './rooms';
 
@@ -56,4 +59,31 @@ export function useRoomPresence(code: string, uid: string, joined: boolean): voi
     if (!joined) return;
     return keepRoomPresence(code, uid);
   }, [code, uid, joined]);
+}
+
+/** Both stations, live. */
+export function useStations(enabled = true): Partial<Record<Seat, Station>> {
+  const [stations, setStations] = useState<Partial<Record<Seat, Station>>>({});
+  useEffect(() => {
+    if (!enabled) return;
+    return watchStations(setStations);
+  }, [enabled]);
+  return stations;
+}
+
+/** The live duel (null until the first read). */
+export function useLive(enabled = true): Live | null {
+  const [live, setLive] = useState<Live | null>(null);
+  useEffect(() => {
+    if (!enabled) return;
+    return watchLive(setLive);
+  }, [enabled]);
+  return live;
+}
+
+/** Admin only: the cup code config. undefined while loading, null when there is no code yet. */
+export function useCupConfig(): CupConfig | null | undefined {
+  const [config, setConfig] = useState<CupConfig | null | undefined>(undefined);
+  useEffect(() => watchCupConfig(setConfig), []);
+  return config;
 }

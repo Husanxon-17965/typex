@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Home } from './routes/Home';
 import { Kit } from './routes/Kit';
-import { ComingSoon } from './routes/ComingSoon';
 import { SoloPlay } from './routes/SoloPlay';
 import { SoloResult } from './routes/SoloResult';
 import { SoloSetup } from './routes/SoloSetup';
@@ -12,6 +11,7 @@ const OnlineGate = lazy(() => import('./components/OnlineGate').then((m) => ({ d
 const NetCheck = lazy(() => import('./routes/NetCheck').then((m) => ({ default: m.NetCheck })));
 const Friend = lazy(() => import('./routes/Friend').then((m) => ({ default: m.Friend })));
 const Room = lazy(() => import('./routes/Room').then((m) => ({ default: m.Room })));
+const Station = lazy(() => import('./routes/Station').then((m) => ({ default: m.Station })));
 
 export function PlayerRoutes() {
   return (
@@ -31,7 +31,7 @@ export function PlayerRoutes() {
       >
         <Route path="/friend" element={<Friend />} />
         <Route path="/room/:code" element={<Room />} />
-        <Route path="/station" element={<ComingSoon title="Cup station" phase={5} />} />
+        <Route path="/station" element={<Station />} />
         <Route path="/net" element={<NetCheck />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

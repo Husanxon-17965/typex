@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useConnectionLost } from '../../firebase/hooks';
+import { useConnectionLost, useServerNow } from '../../firebase/hooks';
 import { removePlayer, saveSettings, setPlayerFlags, startRace } from '../../realtime/rooms';
 import {
   FRIEND_DURATIONS,
@@ -19,7 +19,6 @@ import {
 import type { Difficulty, Lang } from '../../content/texts';
 import { Button, Dot, Icon, Logo, Segmented, Stage, buttonClass, cx } from '../../ui';
 import { saveRoomSettings } from './settingsStore';
-import { useServerNow } from './useNow';
 
 const DIFFICULTIES: ReadonlyArray<{ value: Difficulty; label: string }> = [
   { value: 'easy', label: 'Easy' },

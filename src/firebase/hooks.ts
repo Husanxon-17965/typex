@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { getFirebase } from './app';
 import { ensureSignedIn } from './auth';
-import { getClockState, onClockChange, startClockSync, type ClockState } from './clock';
+import { getClockState, onClockChange, serverNow, startClockSync, type ClockState } from './clock';
 import { bannerVisible, watchConnected } from './presence';
 
 export type SignInState =
@@ -64,4 +64,14 @@ export function useClockSync(uid: string | null): ClockState {
     return startClockSync(uid);
   }, [uid]);
   return state;
+}
+
+/** Server time, refreshed every `everyMs`. */
+export function useServerNow(everyMs: number): number {
+  const [now, setNow] = useState(serverNow);
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(serverNow()), everyMs);
+    return () => window.clearInterval(id);
+  }, [everyMs]);
+  return now;
 }

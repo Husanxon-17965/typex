@@ -10,7 +10,7 @@ import { Lobby } from '../friend/Lobby';
 import { Race } from '../friend/Race';
 import { Results } from '../friend/Results';
 import { useHostDuties } from '../friend/useHostDuties';
-import { useServerNow } from '../friend/useNow';
+import { useServerNow } from '../../firebase/hooks';
 import '../friend/friend.css';
 
 function RoomNotice({ eyebrow, title, text, children }: { eyebrow: string; title: string; text: string; children?: ReactNode }) {

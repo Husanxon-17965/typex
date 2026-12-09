@@ -72,6 +72,8 @@ describe('config', () => {
   it('validates its shape', async () => {
     await assertFails(db('boss').ref('config/cup').set({ code: 'DX-1111' }));
     await assertFails(db('boss').ref('config/other').set(1));
+    await assertSucceeds(db('boss').ref('config/testDuelAt').set(5));
+    await assertFails(db('eve').ref('config/testDuelAt').set(5));
   });
 });
 
@@ -141,6 +143,7 @@ describe('live', () => {
   });
   it('a station writes only its own progress', async () => {
     await assertSucceeds(db('lap1').ref('live/progress/A').set(progress));
+    await assertSucceeds(db('lap1').ref('live/progress/A').set({ ...progress, race: 3, pos: 11, finishedAt: 9 }));
     await assertFails(db('lap1').ref('live/progress/B').set(progress));
     await assertFails(db('eve').ref('live/progress/A').set(progress));
     await assertFails(db('lap1').ref('live/progress/A').set({ ...progress, acc: 140 }));

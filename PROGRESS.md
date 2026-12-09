@@ -29,9 +29,9 @@ Tick items as they are finished (`- [x]`). Claude: update this file at the end o
 - [x] Engine: Monkeytype-style typing (wrong letters turn red, Backspace fixes, Space skips a word, correct words lock)
 
 ## Phase 5 – Stations + live duel
-- [ ] Station connect / connected / identify / auto-reconnect
-- [ ] Admin Stations page + test duel
-- [ ] `/live` flow: player screens 11–15, admin Live page
+- [x] Station connect / connected / identify / auto-reconnect
+- [x] Admin Stations page + test duel
+- [x] `/live` flow: player screens 11–15, admin Live page (Up next + activity log filled in Phase 6)
 
 ## Phase 6 – Cup bracket
 - [ ] bracket.ts + tests (add-as-you-go, draw, fast mode, byes, ties)

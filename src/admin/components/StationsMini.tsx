@@ -1,14 +1,16 @@
+import type { Live, Seat, Station } from '../../cup/live';
+import { useLive, useStations } from '../../realtime/hooks';
 import { Dot } from '../../ui';
 
 export type StationStatus = 'online' | 'offline' | 'in-duel';
 
-interface StationsMiniProps {
-  a?: StationStatus;
-  b?: StationStatus;
-}
-
 const LABEL: Record<StationStatus, string> = { online: 'online', offline: 'offline', 'in-duel': 'in duel' };
 const TONE = { online: 'teal', offline: 'off', 'in-duel': 'alert' } as const;
+
+export function stationStatus(s: Station | undefined, live: Live | null): StationStatus {
+  if (!s?.online) return 'offline';
+  return live && (live.phase === 'countdown' || live.phase === 'running') ? 'in-duel' : 'online';
+}
 
 function Row({ name, status }: { name: string; status: StationStatus }) {
   return (
@@ -21,13 +23,17 @@ function Row({ name, status }: { name: string; status: StationStatus }) {
   );
 }
 
-/** Sidebar box with both laptops' status. Live data arrives in Phase 5. */
-export function StationsMini({ a = 'offline', b = 'offline' }: StationsMiniProps) {
+/** Sidebar box with both laptops' status (every admin page except Stations). */
+export function StationsMini() {
+  const stations = useStations();
+  const live = useLive();
+  const seats: Seat[] = ['A', 'B'];
   return (
     <div className="stations-mini">
       <div className="stations-mini__title">STATIONS</div>
-      <Row name="Laptop A" status={a} />
-      <Row name="Laptop B" status={b} />
+      {seats.map((s) => (
+        <Row key={s} name={`Laptop ${s}`} status={stationStatus(stations[s], live)} />
+      ))}
     </div>
   );
 }

@@ -344,17 +344,6 @@
 }
 
 /* ---------- race (07) ---------- */
-.race__input {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  border: 0;
-  padding: 0;
-  pointer-events: none;
-}
 .race__top {
   position: absolute;
   left: 64px;
@@ -437,17 +426,6 @@
   right: 120px;
   top: calc(360px + var(--gy, 0px) * 0.5);
   cursor: text;
-}
-.race__focus {
-  position: absolute;
-  inset: 0;
-  border: 1px dashed var(--line-2);
-  border-radius: 16px;
-  background: rgba(0, 0, 0, 0.78);
-  backdrop-filter: blur(3px);
-  color: var(--text);
-  font-size: 22px;
-  font-weight: 700;
 }
 .race__status {
   position: absolute;
