@@ -62,20 +62,28 @@ export function Home() {
   const offlineNote = online ? undefined : 'Online modes not configured';
 
   return (
-    <Stage className="home" label="TYPE X home">
-      <Ring size={900} inner={66} className="home__ring" />
-      <DecorBars
-        className="home__bars"
-        pieces={[
-          { w: 6, h: 120, color: 'var(--cyan)' },
-          { w: 6, h: 70, color: 'var(--ice)' },
-          { w: 18, h: 18, color: 'var(--purple)' },
-        ]}
-      />
+    <Stage
+      className="home"
+      label="TYPE X home"
+      backdrop={
+        <>
+          <div className="home__glow" />
+          <Ring size={900} inner={66} spin className="home__ring" />
+          <DecorBars
+            className="home__bars"
+            pieces={[
+              { w: 6, h: 120, color: 'var(--cyan)' },
+              { w: 6, h: 70, color: 'var(--ice)' },
+              { w: 18, h: 18, color: 'var(--purple)' },
+            ]}
+          />
+        </>
+      }
+    >
 
       <header className="home__top">
         <div className="home__brand">
-          <Logo size={56} />
+          <Logo size={56} glow="soft" />
           <div className="home__wordmark">
             TYPE <span>X</span>
           </div>
@@ -83,7 +91,7 @@ export function Home() {
         </div>
         <div className="home__meta">
           <label className="home__name">
-            Your name
+            <span className="home__name-label">Your name</span>
             <input
               value={name}
               maxLength={NAME_MAX}
@@ -98,7 +106,9 @@ export function Home() {
             />
           </label>
           <span className="home__best">
-            Your best here: <b>{best === null ? 'no runs yet' : `${best} WPM`}</b>
+            <Icon name="trophy" size={18} strokeWidth={1.8} className="home__best-icon" />
+            Your best here:{' '}
+            {best === null ? <b className="home__best-none">no runs yet</b> : <b>{best} WPM</b>}
           </span>
         </div>
       </header>
@@ -111,7 +121,7 @@ export function Home() {
           your <span>fingers?</span>
         </h1>
       </div>
-      <Logo size={270} decorative className="home__biglogo" />
+      <Logo size={270} decorative glow="shine" className="home__biglogo" />
 
       <div className="home__modes">
         <ModeCard

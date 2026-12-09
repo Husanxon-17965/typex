@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fitScale } from './Stage';
+import { fitScale, stageLayout } from './Stage';
 
 describe('fitScale', () => {
   it('is 1 at the design size', () => {
@@ -11,13 +11,38 @@ describe('fitScale', () => {
   it('fits 1024 wide by width', () => {
     expect(fitScale(1024, 768)).toBeCloseTo(1024 / 1440);
   });
-  it('scales up on big screens without cutting anything off', () => {
-    const s = fitScale(1920, 1080);
-    expect(s).toBeCloseTo(1.2);
-    expect(1440 * s).toBeLessThanOrEqual(1920);
-    expect(900 * s).toBeLessThanOrEqual(1080);
-  });
   it('falls back to 1 for empty viewports', () => {
     expect(fitScale(0, 0)).toBe(1);
+  });
+});
+
+describe('stageLayout', () => {
+  it('is exactly the design at 1440×900', () => {
+    expect(stageLayout(1440, 900)).toEqual({ scale: 1, width: 1440, height: 900, extraX: 0, extraY: 0 });
+  });
+
+  it('always fills the whole viewport', () => {
+    for (const [vw, vh] of [
+      [1920, 960],
+      [1366, 657],
+      [1280, 720],
+      [1024, 768],
+      [1280, 1024],
+    ] as const) {
+      const l = stageLayout(vw, vh);
+      expect(l.width * l.scale).toBeCloseTo(vw);
+      expect(l.height * l.scale).toBeCloseTo(vh);
+      expect(l.width).toBeGreaterThanOrEqual(1440 - 1e-9);
+      expect(l.height).toBeGreaterThanOrEqual(900 - 1e-9);
+    }
+  });
+
+  it('a wide window gets extra room left/right, a tall one top/bottom', () => {
+    const wide = stageLayout(1920, 960);
+    expect(wide.extraY).toBe(0);
+    expect(wide.extraX).toBeGreaterThan(0);
+    const tall = stageLayout(1280, 1024);
+    expect(tall.extraX).toBe(0);
+    expect(tall.extraY).toBeGreaterThan(0);
   });
 });

@@ -49,12 +49,12 @@
 
   /* segmented ring from the logo */
   --ring-gradient: conic-gradient(
-    #8f4bff 0 9%, transparent 9% 11%,
-    #2be4f3 11% 27%, transparent 27% 29%,
-    #cff7ff 29% 37%, transparent 37% 39%,
-    #16a99c 39% 51%, transparent 51% 53%,
-    #2be4f3 53% 70%, transparent 70% 72%,
-    #8f4bff 72% 84%, transparent 84% 86%,
-    #cff7ff 86% 98%, transparent 98%
+    transparent 0, #8f4bff 0.15%, #8f4bff 8.85%, transparent 9.15% 10.85%,
+    #2be4f3 11.15% 26.85%, transparent 27.15% 28.85%,
+    #cff7ff 29.15% 36.85%, transparent 37.15% 38.85%,
+    #16a99c 39.15% 50.85%, transparent 51.15% 52.85%,
+    #2be4f3 53.15% 69.85%, transparent 70.15% 71.85%,
+    #8f4bff 72.15% 83.85%, transparent 84.15% 85.85%,
+    #cff7ff 86.15% 97.85%, transparent 98.15%
   );
 }

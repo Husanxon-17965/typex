@@ -18,7 +18,7 @@ export function Sidebar({ items, footer }: SidebarProps) {
   return (
     <nav className="sidebar" aria-label="Admin">
       <div className="sidebar__brand">
-        <Logo size={44} />
+        <Logo size={44} glow="soft" />
         <div>
           <div className="sidebar__title">TYPE X</div>
           <div className="sidebar__sub">admin</div>

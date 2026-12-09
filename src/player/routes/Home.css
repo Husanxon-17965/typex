@@ -1,18 +1,29 @@
-/* Screen 01 – player home. Positions from design/html/01-player-home.html (1440×900 canvas). */
+/* Screen 01 – player home. Positions from design/html/01-player-home.html (1440×900 canvas).
+   Backdrop pieces are full-bleed; the hero + cards get var(--gy) so they stay centered when the
+   window is taller than 16:10, while the header stays at the top and the footer on the bottom. */
 
+/* ---------- backdrop (whole window) ---------- */
+.home__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 55% at 82% 18%, rgba(43, 228, 243, 0.07), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 10% 90%, rgba(143, 75, 255, 0.06), transparent 70%);
+}
 .home__ring {
   position: absolute;
-  right: -260px;
+  right: calc(var(--gx) - 260px);
   top: -320px;
   opacity: 0.35;
 }
 .home__bars {
   position: absolute;
   left: 0;
-  top: 140px;
+  top: calc(140px + var(--gy));
   opacity: 0.5;
 }
 
+/* ---------- header ---------- */
 .home__top {
   position: absolute;
   left: 64px;
@@ -36,58 +47,90 @@
 }
 .home__wordmark span {
   color: var(--cyan);
+  text-shadow: 0 0 18px rgba(43, 228, 243, 0.45);
 }
 .home__tagline {
   font-size: 14px;
   color: var(--muted);
 }
+
+/* name + personal best: clearly visible pills */
 .home__meta {
   display: flex;
   gap: 12px;
   align-items: center;
-  font-size: 14px;
+  font-size: 15px;
 }
 .home__name {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
-  padding: 6px 8px 6px 16px;
-  border: 1px solid var(--line);
+  padding: 6px 7px 6px 18px;
+  border: 1px solid rgba(43, 228, 243, 0.5);
   border-radius: var(--r-pill);
-  color: var(--muted);
+  background: rgba(43, 228, 243, 0.07);
+  box-shadow: 0 0 24px rgba(43, 228, 243, 0.08);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.home__name-label {
+  color: var(--cyan);
+  font-weight: 700;
+}
+.home__name:hover {
+  border-color: rgba(43, 228, 243, 0.8);
 }
 .home__name:focus-within {
   border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(43, 228, 243, 0.18);
 }
 .home__name input {
-  width: 120px;
-  height: 30px;
-  border: 0;
+  width: 150px;
+  height: 34px;
+  border: 1px solid var(--line-2);
   border-radius: var(--r-pill);
   background: var(--panel-2);
   color: var(--text);
+  font-size: 16px;
   font-weight: 700;
-  padding: 0 12px;
+  padding: 0 14px;
   outline: 0;
 }
 .home__name input::placeholder {
-  color: var(--faint);
-  font-weight: 400;
+  color: var(--muted);
+  font-weight: 500;
 }
 .home__best {
-  padding: 8px 14px;
-  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px 10px 14px;
+  border: 1px solid rgba(143, 75, 255, 0.55);
   border-radius: var(--r-pill);
-  color: var(--muted);
+  background: rgba(143, 75, 255, 0.08);
+  color: var(--text-2);
+  font-weight: 600;
+}
+.home__best-icon {
+  color: var(--purple-text);
 }
 .home__best b {
   color: var(--text);
+  font-size: 16px;
+  font-weight: 800;
+}
+.home__best b.home__best-none {
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 600;
 }
 
+/* ---------- hero ---------- */
 .home__hero {
   position: absolute;
   left: 64px;
-  top: 120px;
+  top: calc(120px + var(--gy));
   width: 900px;
 }
 .home__eyebrow {
@@ -107,46 +150,90 @@
 }
 .home__title span {
   color: var(--cyan);
+  text-shadow: 0 0 40px rgba(43, 228, 243, 0.35);
 }
 .home__biglogo {
   position: absolute;
   right: 110px;
-  top: 104px;
+  top: calc(104px + var(--gy));
 }
 
+/* ---------- mode cards ---------- */
 .home__modes {
   position: absolute;
   left: 64px;
   right: 64px;
-  top: 418px;
+  top: calc(418px + var(--gy));
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
 .mode-card {
+  position: relative;
   border-radius: var(--r-2xl);
   padding: 26px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  border: 1px solid;
+  border: 1px solid var(--mode-border);
+  background: linear-gradient(160deg, var(--mode-tint), var(--mode-tint-end) 60%);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1),
+    box-shadow 0.45s cubic-bezier(0.2, 0.9, 0.25, 1),
+    border-color 0.3s;
+}
+/* brighter tint fades in on hover (gradients can't be transitioned directly) */
+.mode-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(160deg, var(--mode-tint), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.mode-card > * {
+  position: relative;
 }
 .mode-card--cyan {
   --mode: var(--cyan);
-  background: linear-gradient(160deg, rgba(43, 228, 243, 0.14), rgba(43, 228, 243, 0.02) 60%);
-  border-color: rgba(43, 228, 243, 0.45);
+  --mode-border: rgba(43, 228, 243, 0.45);
+  --mode-border-hot: rgba(43, 228, 243, 0.9);
+  --mode-tint: rgba(43, 228, 243, 0.14);
+  --mode-tint-end: rgba(43, 228, 243, 0.02);
+  --mode-shadow: rgba(43, 228, 243, 0.28);
 }
 .mode-card--teal {
   --mode: var(--teal-text);
-  background: linear-gradient(160deg, rgba(22, 169, 156, 0.18), rgba(22, 169, 156, 0.02) 60%);
-  border-color: rgba(22, 169, 156, 0.6);
+  --mode-border: rgba(22, 169, 156, 0.6);
+  --mode-border-hot: rgba(47, 211, 194, 0.95);
+  --mode-tint: rgba(22, 169, 156, 0.18);
+  --mode-tint-end: rgba(22, 169, 156, 0.02);
+  --mode-shadow: rgba(22, 169, 156, 0.32);
 }
 .mode-card--purple {
   --mode: var(--purple-text);
-  background: linear-gradient(160deg, rgba(143, 75, 255, 0.18), rgba(143, 75, 255, 0.02) 60%);
-  border-color: rgba(143, 75, 255, 0.55);
+  --mode-border: rgba(143, 75, 255, 0.55);
+  --mode-border-hot: rgba(169, 121, 255, 0.95);
+  --mode-tint: rgba(143, 75, 255, 0.18);
+  --mode-tint-end: rgba(143, 75, 255, 0.02);
+  --mode-shadow: rgba(143, 75, 255, 0.32);
 }
+.mode-card:hover,
+.mode-card:focus-within {
+  transform: translateY(-12px);
+  border-color: var(--mode-border-hot);
+  box-shadow:
+    0 28px 60px -24px var(--mode-shadow),
+    0 0 40px -12px var(--mode-shadow);
+}
+.mode-card:hover::before,
+.mode-card:focus-within::before {
+  opacity: 1;
+}
+
 .mode-card__head {
   display: flex;
   justify-content: space-between;
@@ -168,6 +255,11 @@
 .mode-card__icon {
   color: var(--mode);
   flex-shrink: 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.mode-card:hover .mode-card__icon,
+.mode-card:focus-within .mode-card__icon {
+  transform: rotate(-8deg) scale(1.12);
 }
 .mode-card__text {
   font-size: 17px;
@@ -182,6 +274,13 @@
 .mode-card__cta {
   margin-top: auto;
 }
+.mode-card__cta > svg {
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.mode-card:hover .mode-card__cta > svg,
+.mode-card:focus-within .mode-card__cta > svg {
+  transform: translateX(5px);
+}
 .mode-card__off {
   margin-top: auto;
   height: 60px;
@@ -195,6 +294,7 @@
   color: var(--muted);
 }
 
+/* ---------- footer ---------- */
 .home__foot {
   position: absolute;
   left: 64px;

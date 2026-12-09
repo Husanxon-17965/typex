@@ -11,7 +11,7 @@ export function ComingSoon({ title, phase }: ComingSoonProps) {
     <Stage label={title}>
       <div style={{ position: 'absolute', left: 64, top: 28, display: 'flex', alignItems: 'center', gap: 18 }}>
         <BackLink to="/">Home</BackLink>
-        <Logo size={44} />
+        <Logo size={44} glow="soft" />
       </div>
       <div style={{ position: 'absolute', left: 64, top: 112 }}>
         <div className="eyebrow" style={{ color: 'var(--cyan)', fontSize: 14, letterSpacing: '.3em' }}>

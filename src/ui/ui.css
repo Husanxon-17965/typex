@@ -1,28 +1,29 @@
 /* Shared component styles. Values from design/html/*.html and the style kit (22). */
 
-/* ---------- Stage (player screens, 1440×900 canvas) ---------- */
+/* ---------- Stage (player screens, 1440×900 design canvas, fills the window) ---------- */
 .stage-viewport {
   position: fixed;
   inset: 0;
-  display: grid;
-  place-items: center;
   overflow: hidden;
   background: var(--night);
 }
-.stage-frame {
-  position: relative;
-  overflow: hidden;
-}
 .stage {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--stage-w);
-  height: var(--stage-h);
-  transform-origin: 0 0;
+  position: relative;
   overflow: hidden;
   background: var(--night);
   color: var(--text);
+}
+.stage__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.stage__box {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--gx, 0px);
+  width: var(--stage-w);
 }
 
 /* ---------- Button ---------- */
@@ -283,6 +284,27 @@
   background: linear-gradient(160deg, rgba(143, 75, 255, 0.18), rgba(143, 75, 255, 0.02) 60%);
 }
 
+/* ---------- Logo ---------- */
+.logo {
+  display: block;
+  flex-shrink: 0;
+}
+.logo--glow {
+  filter: drop-shadow(0 0 6px rgba(43, 228, 243, 0.45)) drop-shadow(0 0 14px rgba(143, 75, 255, 0.25));
+}
+.logo--shine {
+  animation: logo-shine 5s ease-in-out infinite;
+}
+@keyframes logo-shine {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 14px rgba(43, 228, 243, 0.3)) drop-shadow(0 0 34px rgba(143, 75, 255, 0.18));
+  }
+  50% {
+    filter: drop-shadow(0 0 24px rgba(43, 228, 243, 0.55)) drop-shadow(0 0 60px rgba(143, 75, 255, 0.35));
+  }
+}
+
 /* ---------- Ring ---------- */
 .ring {
   --ring-in: 62%;
@@ -303,7 +325,7 @@
   pointer-events: none;
 }
 .ring--spin {
-  animation: spin 60s linear infinite;
+  animation: spin 90s linear infinite;
 }
 
 /* ---------- Bar progress ---------- */
