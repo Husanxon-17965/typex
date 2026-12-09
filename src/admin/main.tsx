@@ -1,11 +1,17 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import '../styles/fonts';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../ui/ui.css';
+import './admin.css';
+import { App } from './App';
 
-// Placeholder from setup.ps1. Claude Code replaces this in Phase 1 (see PLAN.md).
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root');
+if (!root) throw new Error('#root missing in admin.html');
+
+createRoot(root).render(
   <StrictMode>
-    <main style={{ minHeight: '100vh', margin: 0, display: 'grid', placeItems: 'center', background: '#000', color: '#2BE4F3', fontFamily: 'system-ui' }}>
-      <h1>TYPE X admin: setup OK. Claude will build the rest.</h1>
-    </main>
+    <App />
   </StrictMode>,
 );

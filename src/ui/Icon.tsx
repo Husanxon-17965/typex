@@ -1,0 +1,76 @@
+import type { ReactElement } from 'react';
+
+// Stroke icons in the style of the design (24×24 grid, round caps). No emoji in the UI.
+const PATHS = {
+  arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
+  arrowLeft: <path d="M19 12H5M11 6l-6 6 6 6" />,
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  hash: <path d="M9 4L7 20M17 4l-2 16M4 9h16M3.5 15h16" />,
+  refresh: (
+    <>
+      <path d="M20 12a8 8 0 1 1-2.34-5.66" />
+      <path d="M20 4v5h-5" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 9v4l2.5 2" />
+      <path d="M9 2h6" />
+    </>
+  ),
+  users: (
+    <>
+      <circle cx="8" cy="8" r="3" />
+      <circle cx="16" cy="8" r="3" />
+      <path d="M2 20c0-3 3-5 6-5s6 2 6 5" />
+      <path d="M14 15.5c.6-.3 1.3-.5 2-.5 3 0 6 2 6 5" />
+    </>
+  ),
+  trophy: (
+    <>
+      <path d="M7 4h10v5a5 5 0 0 1-10 0z" />
+      <path d="M17 6h3v2a3 3 0 0 1-3 3" />
+      <path d="M7 6H4v2a3 3 0 0 0 3 3" />
+      <path d="M12 14v4" />
+      <path d="M8 21h8" />
+    </>
+  ),
+  // filled shapes
+  play: <path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none" />,
+  stop: <rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" stroke="none" />,
+} satisfies Record<string, ReactElement>;
+
+export type IconName = keyof typeof PATHS;
+
+interface IconProps {
+  name: IconName;
+  size?: number;
+  strokeWidth?: number;
+  className?: string;
+  /** Give a label only when the icon carries meaning on its own. */
+  label?: string;
+}
+
+export function Icon({ name, size = 20, strokeWidth = 2, className, label }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      focusable="false"
+    >
+      {PATHS[name]}
+    </svg>
+  );
+}

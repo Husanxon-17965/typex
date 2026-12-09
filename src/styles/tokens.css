@@ -1,0 +1,60 @@
+/* TYPE X design tokens (from design/README.md + style kit 22). */
+:root {
+  /* surfaces */
+  --night: #000000;
+  --panel: #05070c;
+  --panel-2: #0a0d14;
+  --sidebar: #04060a;
+  --line: #1c2230;
+  --line-2: #2a3244;
+  --bar-empty: #11151f;
+  --grid: #141a26;
+
+  /* brand */
+  --cyan: #2be4f3;
+  --on-cyan: #00141a;
+  --ice: #cff7ff;
+  --purple: #8f4bff;
+  --purple-text: #a979ff;
+  --purple-ice: #e6d9ff;
+  --teal: #16a99c;
+  --teal-text: #2fd3c2;
+  --on-teal: #001a17;
+  --alert: #ff4d6d;
+  --alert-text: #ff8da1;
+  --amber: #ffb547;
+
+  /* text */
+  --text: #f2fbff;
+  --text-2: #c4ccda;
+  --muted: #8a93a6;
+  --faint: #5d6578;
+  --upcoming: #3e4658;
+
+  /* type */
+  --font-ui: 'Archivo Variable', Archivo, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* radius */
+  --r-sm: 12px;
+  --r-md: 14px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 24px;
+  --r-pill: 999px;
+
+  /* the player design canvas */
+  --stage-w: 1440px;
+  --stage-h: 900px;
+
+  /* segmented ring from the logo */
+  --ring-gradient: conic-gradient(
+    #8f4bff 0 9%, transparent 9% 11%,
+    #2be4f3 11% 27%, transparent 27% 29%,
+    #cff7ff 29% 37%, transparent 37% 39%,
+    #16a99c 39% 51%, transparent 51% 53%,
+    #2be4f3 53% 70%, transparent 70% 72%,
+    #8f4bff 72% 84%, transparent 84% 86%,
+    #cff7ff 86% 98%, transparent 98%
+  );
+}

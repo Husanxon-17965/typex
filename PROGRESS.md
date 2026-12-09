@@ -3,14 +3,14 @@
 Tick items as they are finished (`- [x]`). Claude: update this file at the end of every phase.
 
 ## Phase 0 – Read & confirm
-- [ ] Read PLAN.md, CLAUDE.md, design/README.md, all screens
-- [ ] Summary + questions sent to the user, OK received
+- [x] Read PLAN.md, CLAUDE.md, design/README.md, all screens
+- [x] Summary + questions sent to the user, OK received
 
 ## Phase 1 – Foundation
-- [ ] Tokens, fonts (self-hosted), base styles
-- [ ] Player + admin entry points, HashRouter, layout shells
-- [ ] Shared UI components + hidden `#/kit` page
-- [ ] Home screen (01) matches the design
+- [x] Tokens, fonts (self-hosted), base styles
+- [x] Player + admin entry points, HashRouter, layout shells
+- [x] Shared UI components + hidden `#/kit` page
+- [x] Home screen (01) matches the design
 
 ## Phase 2 – Engine + Solo
 - [ ] Typing engine (stop-on-error, normalisation, metrics, per-key timing) + tests

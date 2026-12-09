@@ -1,0 +1,87 @@
+/* Admin shell (screens 17–21). A normal responsive page, not a scaled stage. */
+.admin {
+  display: flex;
+  min-height: 100vh;
+}
+.admin__main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.admin__signed {
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.admin-head__eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+.admin-head__title {
+  margin-top: 4px;
+  font-weight: 900;
+  font-stretch: 70%;
+  font-size: 52px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.admin-placeholder {
+  padding: 22px 24px;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.stations-mini {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+.stations-mini__title {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+.stations-mini__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.stations-mini__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.stations-mini__status--online {
+  color: var(--teal-text);
+}
+.stations-mini__status--offline {
+  color: var(--muted);
+}
+.stations-mini__status--in-duel {
+  color: var(--alert-text);
+}
+
+@media (max-width: 1099px) {
+  .admin {
+    flex-direction: column;
+  }
+  .admin__main {
+    padding: 24px 20px;
+  }
+  .stations-mini {
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 12px;
+    gap: 16px;
+  }
+}

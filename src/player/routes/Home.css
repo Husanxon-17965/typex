@@ -1,0 +1,210 @@
+/* Screen 01 – player home. Positions from design/html/01-player-home.html (1440×900 canvas). */
+
+.home__ring {
+  position: absolute;
+  right: -260px;
+  top: -320px;
+  opacity: 0.35;
+}
+.home__bars {
+  position: absolute;
+  left: 0;
+  top: 140px;
+  opacity: 0.5;
+}
+
+.home__top {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  top: 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.home__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.home__wordmark {
+  font-weight: 900;
+  font-stretch: 75%;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+}
+.home__wordmark span {
+  color: var(--cyan);
+}
+.home__tagline {
+  font-size: 14px;
+  color: var(--muted);
+}
+.home__meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+}
+.home__name {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 8px 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--muted);
+}
+.home__name:focus-within {
+  border-color: var(--cyan);
+}
+.home__name input {
+  width: 120px;
+  height: 30px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--panel-2);
+  color: var(--text);
+  font-weight: 700;
+  padding: 0 12px;
+  outline: 0;
+}
+.home__name input::placeholder {
+  color: var(--faint);
+  font-weight: 400;
+}
+.home__best {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--muted);
+}
+.home__best b {
+  color: var(--text);
+}
+
+.home__hero {
+  position: absolute;
+  left: 64px;
+  top: 120px;
+  width: 900px;
+}
+.home__eyebrow {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--cyan);
+}
+.home__title {
+  margin-top: 12px;
+  font-weight: 900;
+  font-stretch: 70%;
+  font-size: 100px;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.home__title span {
+  color: var(--cyan);
+}
+.home__biglogo {
+  position: absolute;
+  right: 110px;
+  top: 104px;
+}
+
+.home__modes {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  top: 418px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.mode-card {
+  border-radius: var(--r-2xl);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid;
+}
+.mode-card--cyan {
+  --mode: var(--cyan);
+  background: linear-gradient(160deg, rgba(43, 228, 243, 0.14), rgba(43, 228, 243, 0.02) 60%);
+  border-color: rgba(43, 228, 243, 0.45);
+}
+.mode-card--teal {
+  --mode: var(--teal-text);
+  background: linear-gradient(160deg, rgba(22, 169, 156, 0.18), rgba(22, 169, 156, 0.02) 60%);
+  border-color: rgba(22, 169, 156, 0.6);
+}
+.mode-card--purple {
+  --mode: var(--purple-text);
+  background: linear-gradient(160deg, rgba(143, 75, 255, 0.18), rgba(143, 75, 255, 0.02) 60%);
+  border-color: rgba(143, 75, 255, 0.55);
+}
+.mode-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.mode-card__eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--mode);
+}
+.mode-card__title {
+  font-weight: 900;
+  font-stretch: 72%;
+  font-size: 52px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.mode-card__icon {
+  color: var(--mode);
+  flex-shrink: 0;
+}
+.mode-card__text {
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.mode-card__tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mode-card__cta {
+  margin-top: auto;
+}
+.mode-card__off {
+  margin-top: auto;
+  height: 60px;
+  border-radius: 16px;
+  border: 1px dashed var(--line-2);
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.home__foot {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  bottom: 26px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--muted);
+}
+.home__key {
+  color: var(--text);
+}
