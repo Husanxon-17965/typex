@@ -1,6 +1,6 @@
 // The background loop as data (pure, tested): a smooth, upbeat synth groove at 112 BPM in
-// A minor, Am – F – C – G. 16 bars per cycle: 4 bars intro (pad, bass, hats), then 12 bars with
-// a soft arpeggio whose pattern changes every 4 bars so the loop doesn't wear out.
+// A minor, Am – F – C – G. 16 bars per cycle; the arpeggio plays from the first note and changes
+// pattern every 4 bars so the loop doesn't wear out. The first 4 bars have a lighter beat.
 
 export const BPM = 112;
 export const STEPS_PER_BAR = 16; // 16th notes
@@ -50,16 +50,14 @@ export function voicesAt(step: number): Voice[] {
   const b = BASS[inBar];
   if (b !== null && b !== undefined) out.push({ kind: 'bass', note: chord.bass + b });
 
-  if (!intro) {
-    const pattern = ARPS[Math.floor((bar - 4) / 4) % ARPS.length] as readonly number[];
-    const idx = pattern[inBar] ?? -1;
-    if (idx >= 0) {
-      const note = idx === 3 ? (chord.pad[0] as number) + 24 : (chord.pad[idx] as number) + 12;
-      out.push({ kind: 'arp', note, accent: inBar % 4 === 0 });
-    }
+  const pattern = ARPS[Math.floor(bar / 4) % ARPS.length] as readonly number[];
+  const idx = pattern[inBar] ?? -1;
+  if (idx >= 0) {
+    const note = idx === 3 ? (chord.pad[0] as number) + 24 : (chord.pad[idx] as number) + 12;
+    out.push({ kind: 'arp', note, accent: inBar % 4 === 0 });
   }
 
-  // soft four-on-the-floor once the arp is in; just beats 1 and 3 in the intro
+  // soft four-on-the-floor; just beats 1 and 3 in the first 4 bars
   if (inBar % 4 === 0 && (!intro || inBar % 8 === 0)) out.push({ kind: 'kick' });
   if (inBar % 4 === 2) out.push({ kind: 'hat', open: inBar === 14 && bar % 2 === 1 });
   else if (!intro && inBar % 2 === 1 && inBar % 4 === 3) out.push({ kind: 'hat', open: false });

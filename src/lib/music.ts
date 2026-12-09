@@ -8,8 +8,8 @@ import { audio, isAudioUnlocked, isMuted, onAudioUnlock, onMutedChange } from '.
 import { STEP_SEC, midiToHz, voicesAt, type Voice } from './musicScore';
 
 const KEY_MUSIC = 'typex.music';
-const VOLUME = 0.55; // master level of the music bus; the voices themselves are quiet
-const FADE_IN = 1.6;
+const VOLUME = 0.9; // master level of the music bus (still below the countdown beeps)
+const FADE_IN = 1.2;
 const FADE_OUT = 0.7;
 const LOOKAHEAD = 0.15; // seconds of notes scheduled ahead
 const TICK_MS = 30;
@@ -126,8 +126,8 @@ function build(ctx: AudioContext): Engine {
   const master = ctx.createGain();
   master.gain.value = 0;
   const comp = ctx.createDynamicsCompressor();
-  comp.threshold.value = -18;
-  comp.ratio.value = 3;
+  comp.threshold.value = -20;
+  comp.ratio.value = 4;
   comp.attack.value = 0.01;
   comp.release.value = 0.25;
   const bus = ctx.createGain();
@@ -217,13 +217,13 @@ function play(e: Engine, v: Voice, t: number): void {
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
       filter.Q.value = 0.7;
-      filter.frequency.setValueAtTime(700, t);
-      filter.frequency.linearRampToValueAtTime(1300, t + len * 0.6);
-      filter.frequency.linearRampToValueAtTime(800, t + len);
+      filter.frequency.setValueAtTime(1200, t);
+      filter.frequency.linearRampToValueAtTime(2400, t + len * 0.6);
+      filter.frequency.linearRampToValueAtTime(1400, t + len);
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.05, t + 0.35);
-      g.gain.setValueAtTime(0.05, t + len - 0.3);
+      g.gain.linearRampToValueAtTime(0.07, t + 0.25);
+      g.gain.setValueAtTime(0.07, t + len - 0.3);
       g.gain.linearRampToValueAtTime(0.0001, t + len + 0.25);
       filter.connect(g).connect(bus);
       for (const n of v.notes) {
@@ -242,11 +242,12 @@ function play(e: Engine, v: Voice, t: number): void {
     case 'bass': {
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.value = 520;
-      const g = envelope(ctx, t, 0.22, 0.008, 0.26);
+      filter.frequency.value = 1100;
+      filter.Q.value = 2;
+      const g = envelope(ctx, t, 0.2, 0.006, 0.24);
       filter.connect(g).connect(bus);
       const o = ctx.createOscillator();
-      o.type = 'triangle';
+      o.type = 'sawtooth';
       o.frequency.value = midiToHz(v.note);
       o.connect(filter);
       o.start(t);
@@ -254,13 +255,18 @@ function play(e: Engine, v: Voice, t: number): void {
       return;
     }
     case 'arp': {
-      const g = envelope(ctx, t, v.accent ? 0.075 : 0.055, 0.006, 0.28);
+      const g = envelope(ctx, t, v.accent ? 0.2 : 0.15, 0.005, 0.3);
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(4200, t);
+      filter.frequency.exponentialRampToValueAtTime(1200, t + 0.25);
+      filter.connect(g);
       g.connect(bus);
       g.connect(e.delaySend);
       const o = ctx.createOscillator();
-      o.type = 'triangle';
+      o.type = 'square';
       o.frequency.value = midiToHz(v.note);
-      o.connect(g);
+      o.connect(filter);
       o.start(t);
       o.stop(t + 0.32);
       return;
@@ -270,8 +276,8 @@ function play(e: Engine, v: Voice, t: number): void {
       g.connect(bus);
       const o = ctx.createOscillator();
       o.type = 'sine';
-      o.frequency.setValueAtTime(110, t);
-      o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+      o.frequency.setValueAtTime(160, t);
+      o.frequency.exponentialRampToValueAtTime(48, t + 0.1);
       o.connect(g);
       o.start(t);
       o.stop(t + 0.3);
@@ -283,7 +289,7 @@ function play(e: Engine, v: Voice, t: number): void {
       const hp = ctx.createBiquadFilter();
       hp.type = 'highpass';
       hp.frequency.value = 7500;
-      const g = envelope(ctx, t, v.open ? 0.035 : 0.028, 0.002, v.open ? 0.16 : 0.04);
+      const g = envelope(ctx, t, v.open ? 0.06 : 0.05, 0.002, v.open ? 0.16 : 0.04);
       src.connect(hp).connect(g).connect(bus);
       src.start(t, Math.random() * 0.5);
       src.stop(t + 0.2);

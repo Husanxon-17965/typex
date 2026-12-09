@@ -11,10 +11,12 @@ describe('music score', () => {
     }
   });
 
-  it('keeps the arpeggio out of the 4-bar intro', () => {
-    for (let s = 0; s < 4 * STEPS_PER_BAR; s++) expect(kinds(s)).not.toContain('arp');
-    const later = Array.from({ length: STEPS_PER_BAR }, (_, i) => kinds(4 * STEPS_PER_BAR + i)).flat();
-    expect(later).toContain('arp');
+  it('has the melody from the very first note, with a lighter beat in the first 4 bars', () => {
+    expect(kinds(0)).toContain('arp');
+    const kicks = (from: number) =>
+      Array.from({ length: STEPS_PER_BAR }, (_, i) => kinds(from + i)).flat().filter((k) => k === 'kick').length;
+    expect(kicks(0)).toBe(2);
+    expect(kicks(4 * STEPS_PER_BAR)).toBe(4);
   });
 
   it('loops every cycle', () => {

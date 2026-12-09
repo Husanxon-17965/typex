@@ -76,6 +76,21 @@ export function unlockAudioOnGesture(): void {
   };
   window.addEventListener('keydown', unlock);
   window.addEventListener('pointerdown', unlock);
+  // Some browsers allow sound right away (Chrome with --autoplay-policy=no-user-gesture-required,
+  // or a site the user plays often): then music starts on page load, without waiting for a click.
+  if (navigator.userActivation?.hasBeenActive === false && typeof window.AudioContext === 'function') {
+    try {
+      const probe = new window.AudioContext();
+      if (probe.state === 'running') {
+        ctx = probe;
+        unlock();
+      } else {
+        void probe.close().catch(() => undefined);
+      }
+    } catch {
+      // ignore: the first click or key press unlocks it
+    }
+  }
 }
 
 /** One tone, `delay` seconds from now. */
