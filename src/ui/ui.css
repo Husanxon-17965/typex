@@ -582,3 +582,37 @@ button.back-pill {
   font-weight: 700;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
 }
+
+/* ---------- Confetti + mute button ---------- */
+.confetti {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 60;
+}
+.mute-btn {
+  /* ends at 44px: clear of the footers, which start at 64 design px (51px at 1280×720) */
+  position: fixed;
+  left: 10px;
+  bottom: 10px;
+  z-index: 30;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(5, 7, 12, 0.8);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.mute-btn:hover {
+  color: var(--text);
+  border-color: var(--line-2);
+}
+.mute-btn[aria-pressed='true'] {
+  color: var(--faint);
+}

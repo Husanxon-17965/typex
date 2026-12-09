@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { isCupCode, normalizeCupCode, type Seat, type Station } from '../../cup/live';
 import { deviceLabel } from '../../lib/device';
 import { claimErrorOf, claimSeat, lookupCupCode, saveStation, type CupCodeInfo } from '../../realtime/stations';
+import { withTimeout } from '../../lib/timeout';
 import { Icon, cx } from '../../ui';
 import { StationTop } from './StationTop';
 
@@ -39,7 +40,7 @@ export function Connect({ uid, stations, initialCode, notice, onConnected }: Con
     setLookup('checking');
     let alive = true;
     const t = window.setTimeout(() => {
-      lookupCupCode(code).then(
+      withTimeout(lookupCupCode(code), 8000).then(
         (found) => {
           if (!alive) return;
           setInfo(found);
@@ -65,7 +66,7 @@ export function Connect({ uid, stations, initialCode, notice, onConnected }: Con
     setBusy(true);
     setError(null);
     try {
-      await claimSeat(info.code, chosen, uid, deviceLabel(navigator.userAgent));
+      await withTimeout(claimSeat(info.code, chosen, uid, deviceLabel(navigator.userAgent)), 10_000);
       saveStation({ code: info.code, seat: chosen });
       onConnected(chosen, info);
     } catch (err) {

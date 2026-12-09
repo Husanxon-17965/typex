@@ -8,6 +8,7 @@ import { ConnectionBanner, Sidebar, type SidebarItem } from '../ui';
 import { StationsMini } from './components/StationsMini';
 import { useLiveReferee } from './live/useLiveReferee';
 import { useAdminSession } from './session';
+import { ErrorToast } from './components/ErrorToast';
 
 export const ADMIN_NAV: ReadonlyArray<SidebarItem> = [
   { to: '/stations', label: 'Stations' },
@@ -46,6 +47,7 @@ export function AdminLayout() {
   return (
     <div className="admin">
       <AdminOnline uid={session.user.uid} />
+      <ErrorToast />
       <Sidebar items={ADMIN_NAV} footer={onStations ? <SignedIn /> : <StationsMini />} />
       <main className="admin__main">
         <Outlet />

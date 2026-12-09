@@ -1,6 +1,7 @@
 import { useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { cleanName, loadName, saveName } from '../../lib/storage';
+import { withTimeout } from '../../lib/timeout';
 import { cleanupOldRooms, createRoom } from '../../realtime/rooms';
 import { cleanCodeChars, DEFAULT_ROOM_SETTINGS, parseRoomInput, ROOM_CODE_LENGTH } from '../../rooms/room';
 import { BackLink, Button, DecorBars, Icon, Logo, Stage, cx } from '../../ui';
@@ -32,12 +33,12 @@ export function Friend() {
     setCreating(true);
     setCreateError(null);
     try {
-      const roomCode = await createRoom(user.uid, clean, loadRoomSettings() ?? DEFAULT_ROOM_SETTINGS);
+      const roomCode = await withTimeout(createRoom(user.uid, clean, loadRoomSettings() ?? DEFAULT_ROOM_SETTINGS), 10_000);
       void cleanupOldRooms();
       navigate(`/room/${roomCode}`);
     } catch {
       setCreating(false);
-      setCreateError('Could not create a room. Check the internet and try again.');
+      setCreateError('Could not create a room: no connection. Check the internet and try again.');
     }
   }
 

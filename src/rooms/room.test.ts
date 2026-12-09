@@ -166,8 +166,10 @@ describe('race', () => {
     const base = { phase: 'running', raceNo: 1, startAt: 1000, endAt: 31000 };
     const r1 = room({ ...base, progress: { a: prog(1, 5, { finishedAt: 9000 }), b: prog(1, 5) } });
     expect(raceIsOver(r1, 20000)).toBe(false);
-    expect(raceIsOver(r1, 32499)).toBe(false);
-    expect(raceIsOver(r1, 32500)).toBe(true);
+    expect(raceIsOver(r1, 33499)).toBe(false);
+    expect(raceIsOver(r1, 33500)).toBe(true);
+    const finals = room({ ...base, progress: { a: prog(1, 5, { final: true }), b: prog(1, 5, { final: true }) } });
+    expect(raceIsOver(finals, 31010)).toBe(true);
     const r2 = room({ ...base, progress: { a: prog(1, 5, { finishedAt: 9000 }), b: prog(1, 5, { finishedAt: 9500 }) } });
     expect(raceIsOver(r2, 10000)).toBe(true);
     expect(raceIsOver(room({ ...base, phase: 'results' }), 99999)).toBe(false);

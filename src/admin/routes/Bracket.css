@@ -129,6 +129,7 @@
   display: grid;
   gap: 16px;
   min-width: 0;
+  overflow-x: auto;
 }
 .br-col {
   display: flex;
@@ -327,10 +328,12 @@
 }
 @media (max-width: 1279px) {
   .br-body {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 18px;
   }
-  .br-cols {
-    overflow-x: auto;
-    grid-auto-columns: minmax(170px, 1fr);
+}
+@media (max-width: 899px) {
+  .br-body {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

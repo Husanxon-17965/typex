@@ -72,8 +72,13 @@ describe('duel', () => {
   it('is over when both finished, or at end + grace', () => {
     const one = parseLive({ ...base, progress: { A: prog(2, 1, 1, { finishedAt: 5 }), B: prog(2, 1, 1) } });
     expect(duelIsOver(one, 9000)).toBe(false);
-    expect(duelIsOver(one, 17499)).toBe(false);
-    expect(duelIsOver(one, 17500)).toBe(true);
+    expect(duelIsOver(one, 18499)).toBe(false);
+    expect(duelIsOver(one, 18500)).toBe(true);
+    // final writes from both: over right away, no grace wait
+    const finals = parseLive({ ...base, progress: { A: prog(2, 1, 1, { final: true }), B: prog(2, 1, 1, { final: true }) } });
+    expect(duelIsOver(finals, 16010)).toBe(true);
+    const oneFinal = parseLive({ ...base, progress: { A: prog(2, 1, 1, { final: true }), B: prog(2, 1, 1) } });
+    expect(duelIsOver(oneFinal, 16010)).toBe(false);
     const both = parseLive({ ...base, progress: { A: prog(2, 1, 1, { finishedAt: 5 }), B: prog(2, 1, 1, { finishedAt: 6 }) } });
     expect(duelIsOver(both, 9000)).toBe(true);
     expect(duelIsOver(parseLive({ ...base, phase: 'results' }), 99999)).toBe(false);

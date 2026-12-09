@@ -5,6 +5,7 @@ import { useAnonymousUser, useClockSync, useConnectionLost } from '../../firebas
 import { usePlayerPresence } from '../../realtime/hooks';
 import { loadName } from '../../lib/storage';
 import { BackLink, ConnectionBanner, Logo, Stage } from '../../ui';
+import { MuteButton } from './MuteButton';
 import './OnlineGate.css';
 
 const OnlineUserContext = createContext<User | null>(null);
@@ -39,6 +40,7 @@ function Online({ user }: { user: User }) {
   return (
     <OnlineUserContext.Provider value={user}>
       <ConnectionBanner visible={lost} />
+      <MuteButton />
       <Suspense fallback={null}>
         <Outlet />
       </Suspense>

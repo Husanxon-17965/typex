@@ -58,36 +58,42 @@ export function useHostDuties(room: Room, uid: string): number | null {
     });
   }, [heir, uid, room.code, room.hostUid]);
 
-  // host loop
+  // host loop: on every room change (final writes arrive → results at once) and every 250 ms
+  const tick = () => {
+    if (roomRef.current.hostUid !== uid) return;
+    const r = roomRef.current;
+    const now = serverNow();
+    const startKey = `${r.raceNo}:${r.phase}`;
+    const start = () => {
+      if (done.current.started === startKey) return;
+      done.current.started = startKey;
+      void startRace(r).catch(() => {
+        done.current.started = '';
+      });
+    };
+    if (r.phase === 'lobby' && readySince.current !== null && now - readySince.current >= AUTO_START_MS) {
+      if (readyState(r).all) start();
+    } else if (r.phase === 'results' && rematchState(r).all) {
+      start();
+    } else if (r.phase === 'countdown' && now >= r.startAt && done.current.running !== r.raceNo) {
+      done.current.running = r.raceNo;
+      void setPhase(r.code, 'running').catch(() => undefined);
+    }
+    if (raceIsOver(r, now) && done.current.results !== r.raceNo) {
+      done.current.results = r.raceNo;
+      void publishResults(r, computeResults(r)).catch(() => {
+        done.current.results = 0;
+      });
+    }
+  };
+  const tickRef = useRef(tick);
+  tickRef.current = tick;
+  useEffect(() => {
+    tickRef.current();
+  }, [room]);
   useEffect(() => {
     if (!isHost) return;
-    const tick = () => {
-      const r = roomRef.current;
-      const now = serverNow();
-      const startKey = `${r.raceNo}:${r.phase}`;
-      const start = () => {
-        if (done.current.started === startKey) return;
-        done.current.started = startKey;
-        void startRace(r).catch(() => {
-          done.current.started = '';
-        });
-      };
-      if (r.phase === 'lobby' && readySince.current !== null && now - readySince.current >= AUTO_START_MS) {
-        if (readyState(r).all) start();
-      } else if (r.phase === 'results' && rematchState(r).all) {
-        start();
-      } else if (r.phase === 'countdown' && now >= r.startAt && done.current.running !== r.raceNo) {
-        done.current.running = r.raceNo;
-        void setPhase(r.code, 'running').catch(() => undefined);
-      }
-      if (raceIsOver(r, now) && done.current.results !== r.raceNo) {
-        done.current.results = r.raceNo;
-        void publishResults(r, computeResults(r)).catch(() => {
-          done.current.results = 0;
-        });
-      }
-    };
-    const id = window.setInterval(tick, TICK_MS);
+    const id = window.setInterval(() => tickRef.current(), TICK_MS);
     return () => window.clearInterval(id);
   }, [isHost]);
 

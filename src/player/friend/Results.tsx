@@ -1,6 +1,7 @@
 import { setPhase, setPlayerFlags } from '../../realtime/rooms';
 import { playerOf, rematchState, seatTone, seriesEntries, type Room, type RoomResult } from '../../rooms/room';
 import { Button, Logo, Stage, buttonClass, cx } from '../../ui';
+import { Celebrate } from '../components/Celebrate';
 
 /** Podium column order: 2nd, 1st, 3rd (fewer players: just those). */
 function podiumOrder(results: ReadonlyArray<RoomResult>): Array<{ r: RoomResult; rank: number }> {
@@ -36,6 +37,7 @@ export function Results({ room, uid, onLeave }: ResultsProps) {
   const rematch = rematchState(room);
   const series = seriesEntries(room);
   const fourth = results.slice(3);
+  const iWon = results.length > 1 && results.some((r) => r.uid === uid && r.place === 1);
 
   return (
     <Stage
@@ -137,6 +139,7 @@ export function Results({ room, uid, onLeave }: ResultsProps) {
           Leave
         </Button>
       </div>
+      {iWon && <Celebrate id={`room-${room.code}-${room.raceNo}`} />}
       <div className="results__note">
         {isHost
           ? 'Rematch uses a new text with the same settings. It starts when everyone taps Rematch.'

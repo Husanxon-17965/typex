@@ -10,8 +10,8 @@ export type LivePhase = 'idle' | 'ready' | 'countdown' | 'running' | 'results';
 export type LiveMode = 'cup' | 'test';
 
 export const DUEL_COUNTDOWN_MS = 3000;
-/** The admin writes results when both finished, or this long after the end. */
-export const DUEL_GRACE_MS = 1500;
+/** The admin writes results as soon as both final writes are in; this long after the end at the latest. */
+export const DUEL_GRACE_MS = 2500;
 export const TEST_DUEL_SECONDS = 15;
 
 export interface LiveProgress {
@@ -23,6 +23,8 @@ export interface LiveProgress {
   wpm: number;
   acc: number;
   finishedAt: number | null;
+  /** the station's last write arrived */
+  final: boolean;
 }
 
 export interface DuelSide {
@@ -92,6 +94,7 @@ function parseProgress(v: unknown): LiveProgress | null {
     wpm: num(v.wpm),
     acc: num(v.acc, 100),
     finishedAt: typeof v.finishedAt === 'number' ? v.finishedAt : null,
+    final: v.final === true,
   };
 }
 
@@ -179,11 +182,17 @@ export function sideOf(p: LiveProgress | null): DuelSide {
   };
 }
 
-/** Over: both finished, or the time (plus grace) ran out. */
+/** Over: both stations sent their final write, or the time plus grace ran out (one dropped out). */
 export function duelIsOver(live: Live, now: number): boolean {
   if (live.phase !== 'countdown' && live.phase !== 'running') return false;
   if (now >= live.endAt + DUEL_GRACE_MS) return true;
-  return now >= live.startAt && SEATS.every((s) => progressOf(live, s)?.finishedAt != null);
+  return (
+    now >= live.startAt &&
+    SEATS.every((s) => {
+      const p = progressOf(live, s);
+      return !!p && (p.final || p.finishedAt !== null);
+    })
+  );
 }
 
 /** Winner = higher score; tie-break accuracy, then wpm; still equal = tie (cup: rematch). */

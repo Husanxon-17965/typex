@@ -19,6 +19,7 @@ import { laneFill } from '../../rooms/room';
 import { BarProgress, Button, Dot, cx } from '../../ui';
 import { DIFFICULTY_LABEL } from '../../player/solo/labels';
 import './LiveMatch.css';
+import { reportError } from '../components/ErrorToast';
 
 function clockText(ms: number): string {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -86,6 +87,7 @@ function Aside({ live }: { live: Live | null }) {
     setBusy(true);
     void releaseLiveMatch(live)
       .then(() => loadDuel(testDuelSetup()))
+      .catch(reportError)
       .finally(() => setBusy(false));
   };
   return (
@@ -109,7 +111,7 @@ function Aside({ live }: { live: Live | null }) {
               onClick={() => {
                 setBusy(true);
                 void loadCupMatch(cup, next, live)
-                  .catch(() => undefined)
+                  .catch(reportError)
                   .finally(() => setBusy(false));
               }}
             >
@@ -170,7 +172,7 @@ export function LiveMatch() {
   const act = (fn: () => Promise<void>) => {
     setBusy(true);
     void fn()
-      .catch(() => undefined)
+      .catch(reportError)
       .finally(() => setBusy(false));
   };
 

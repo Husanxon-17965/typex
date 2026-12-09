@@ -68,6 +68,7 @@
           "keys": { ".validate": "newData.isNumber() && newData.val() >= 0" },
           "goodKeys": { ".validate": "newData.isNumber() && newData.val() >= 0" },
           "finishedAt": { ".validate": "newData.isNumber()" },
+            "final": { ".validate": "newData.isBoolean()" },
           "wpm": { ".validate": "newData.isNumber() && newData.val() >= 0" },
           "acc": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
           "$other": { ".validate": false }
@@ -204,6 +205,7 @@
             "keys": { ".validate": "newData.isNumber() && newData.val() >= 0" },
             "goodKeys": { ".validate": "newData.isNumber() && newData.val() >= 0" },
             "finishedAt": { ".validate": "newData.isNumber()" },
+            "final": { ".validate": "newData.isBoolean()" },
             "wpm": { ".validate": "newData.isNumber() && newData.val() >= 0" },
             "acc": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
             "$other": { ".validate": false }

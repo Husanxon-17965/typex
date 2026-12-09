@@ -13,6 +13,8 @@ import { writeLiveProgress } from '../../realtime/live';
 import { laneFill } from '../../rooms/room';
 import { BarProgress, ButtonLink, Dot, Icon, Logo, Ring, Stage, cx } from '../../ui';
 import { RaceText } from '../components/RaceText';
+import { Celebrate } from '../components/Celebrate';
+import { useCountdownBeeps } from '../components/useCountdownBeeps';
 import { FocusOverlay, TypingInput, useRaceTyping } from '../components/useRaceTyping';
 import { clockText } from '../friend/Race';
 import { useServerNow } from '../../firebase/hooks';
@@ -144,6 +146,7 @@ export function MatchReady({ live, seat }: ScreenProps) {
 export function Countdown({ live, seat }: ScreenProps) {
   const now = useServerNow(100);
   const n = Math.max(1, Math.ceil((live.startAt - now) / 1000));
+  useCountdownBeeps(live.startAt);
   const other = otherSeat(seat);
   return (
     <Stage label="Countdown" className="countdown" backdrop={<div className="countdown__glow" />}>
@@ -368,6 +371,7 @@ export function DuelResult({ live, seat }: ScreenProps) {
             ))}
           </div>
         )}
+        {!res.tie && <Celebrate id={`duel-${live.runId}-${seat}`} />}
         <div className="win__note">
           {res.tie
             ? 'Stay at the keyboard. Same text length, new text.'
@@ -458,6 +462,7 @@ export function Champion({ live }: { live: Live }) {
         </>
       }
     >
+      <Celebrate id={`champion-${live.runId}`} />
       <Ring size={500} inner={64} spin className="champ__ring" style={{ animationDuration: '14s' }} />
       <Logo size={250} className="champ__logo" />
       <div className="champ__head">

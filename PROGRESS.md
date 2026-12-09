@@ -40,9 +40,10 @@ Tick items as they are finished (`- [x]`). Claude: update this file at the end o
 - [x] Fix: emulator dev now uses the rules-protected `demo-typex-default-rtdb` (before, local dev ran without rules)
 
 ## Phase 7 – Polish
-- [ ] Sounds + mute, confetti, reduced motion
-- [ ] Focus handling, empty/error/offline states
-- [ ] Responsive checks (1280×720, 1024 wide), Uzbek texts, performance
+- [x] Sounds + mute, confetti, reduced motion
+- [x] Focus handling, empty/error/offline states
+- [x] Responsive checks (1280×720, 1024 wide), Uzbek texts, performance
+- [x] Results right after time is up (final writes; host/referee react to data, not only a timer)
 
 ## Phase 8 – Deploy + docs
 - [ ] GitHub Actions → Pages

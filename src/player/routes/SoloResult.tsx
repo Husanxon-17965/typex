@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { ButtonLink, Chip, Icon, Logo, Stage } from '../../ui';
+import { Celebrate } from '../components/Celebrate';
 import { KeyHeat } from '../components/KeyHeat';
 import { SpeedChart } from '../components/SpeedChart';
 import { DIFFICULTY_LABEL, LANG_SHORT } from '../solo/labels';
@@ -130,6 +131,7 @@ export function SoloResult() {
         </ButtonLink>
         <p className="solo-result__note">Saved on this laptop only. Solo results never go on a leaderboard.</p>
       </div>
+      {r.isPb && <Celebrate id={`pb-${r.settings.difficulty}-${r.settings.duration}-${r.settings.lang}-${r.stats.keys}-${r.stats.elapsedMs}`} />}
     </Stage>
   );
 }

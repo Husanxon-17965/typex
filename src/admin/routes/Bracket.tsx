@@ -26,6 +26,7 @@ import { changeCup, loadCupMatch } from '../../realtime/cups';
 import { DIFFICULTY_LABEL } from '../../player/solo/labels';
 import { Button, ButtonLink, Icon, PrefixInput, cx } from '../../ui';
 import { DrawModal } from '../components/DrawModal';
+import { reportError } from '../components/ErrorToast';
 import './Bracket.css';
 
 const ADD_ERROR: Record<AddError, string> = {
@@ -65,7 +66,7 @@ function AddDuel({ cup }: { cup: Cup }) {
     setError(null);
     setA('');
     setB('');
-    void changeCup(cup, r.cup, `${r.match.a} + ${r.match.b} → ${matchShort(cup.size, r.match)}`);
+    void changeCup(cup, r.cup, `${r.match.a} + ${r.match.b} → ${matchShort(cup.size, r.match)}`).catch(reportError);
   };
 
   return (
@@ -110,7 +111,7 @@ function AddDuel({ cup }: { cup: Cup }) {
               return;
             }
             setConfirmClose(false);
-            void changeCup(cup, closeRound1(cup), `Round 1 closed with ${filled} duel${filled === 1 ? '' : 's'}`);
+            void changeCup(cup, closeRound1(cup), `Round 1 closed with ${filled} duel${filled === 1 ? '' : 's'}`).catch(reportError);
           }}
         >
           {confirmClose ? `Sure? Close round 1 with ${filled} duel${filled === 1 ? '' : 's'}` : 'Not enough players? Close round 1'}
@@ -149,7 +150,7 @@ function QueuedCard({ cup, m, live, onStart }: CardProps) {
             return;
           }
           setEditing(false);
-          void changeCup(cup, r);
+          void changeCup(cup, r).catch(reportError);
         }}
       >
         <input className="br-edit" aria-label="Player A" value={a} maxLength={24} onChange={(e) => setA(e.target.value)} />
@@ -181,7 +182,7 @@ function QueuedCard({ cup, m, live, onStart }: CardProps) {
             <button type="button" className="br-link br-link--dim" onClick={() => setEditing(true)}>
               Edit
             </button>
-            <button type="button" className="br-link br-link--dim" onClick={() => void changeCup(cup, removeDuel(cup, m.id), `${m.a} + ${m.b} removed`)}>
+            <button type="button" className="br-link br-link--dim" onClick={() => void changeCup(cup, removeDuel(cup, m.id), `${m.a} + ${m.b} removed`).catch(reportError)}>
               Remove
             </button>
           </>
@@ -266,7 +267,7 @@ export function Bracket() {
   const [drawRound, setDrawRound] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  if (cup === undefined) return null;
+  if (cup === undefined) return <div className="admin-loading">Loading the cup…</div>;
   if (cup === null) {
     return (
       <>
@@ -317,7 +318,7 @@ export function Bracket() {
       )}
       <div className="br-body">
         <AddDuel cup={cup} />
-        <section className="br-cols" style={{ gridTemplateColumns: `repeat(${rounds}, minmax(0, 1fr)) 150px` }} aria-label="Bracket">
+        <section className="br-cols" style={{ gridTemplateColumns: `repeat(${rounds}, minmax(140px, 1fr)) 130px` }} aria-label="Bracket">
           {Array.from({ length: rounds }, (_, i) => {
             const r = i + 1;
             const ms = roundMatches(cup, r);

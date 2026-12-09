@@ -7,6 +7,7 @@ import { loadDuel, testDuelSetup } from '../../realtime/live';
 import { identifyStation, newCupCode, removeStation } from '../../realtime/stations';
 import { Button, Icon, cx } from '../../ui';
 import './Stations.css';
+import { reportError } from '../components/ErrorToast';
 
 function hhmm(ms: number): string {
   const d = new Date(ms);
@@ -50,11 +51,11 @@ function StationCard({ seat, station }: { seat: Seat; station: Station | undefin
           variant="outline"
           size="sm"
           disabled={!online}
-          onClick={() => void identifyStation(seat).catch(() => undefined)}
+          onClick={() => void identifyStation(seat).catch(reportError)}
         >
           Identify
         </Button>
-        <Button tone="neutral" variant="outline" size="sm" disabled={!station} onClick={() => void removeStation(seat).catch(() => undefined)}>
+        <Button tone="neutral" variant="outline" size="sm" disabled={!station} onClick={() => void removeStation(seat).catch(reportError)}>
           Remove
         </Button>
       </div>
@@ -84,6 +85,8 @@ export function Stations() {
     setConfirmNew(false);
     try {
       await newCupCode(config?.cupId ?? '', code);
+    } catch (err) {
+      reportError(err);
     } finally {
       setBusy(false);
     }
@@ -186,7 +189,8 @@ export function Stations() {
             onClick={() => {
               void releaseLiveMatch(live)
                 .then(() => loadDuel(testDuelSetup()))
-                .then(() => navigate('/live'));
+                .then(() => navigate('/live'))
+                .catch(reportError);
             }}
           >
             {duelBusy ? 'A duel is running' : 'Run test duel'}

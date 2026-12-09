@@ -17,6 +17,8 @@ export interface ProgressFields {
   wpm: number;
   acc: number;
   finishedAt?: number;
+  /** last write of this racer: results need not wait any longer for them */
+  final?: boolean;
 }
 
 function fieldsOf(session: TypingSession, now: number, final: boolean): ProgressFields {
@@ -30,6 +32,7 @@ function fieldsOf(session: TypingSession, now: number, final: boolean): Progress
     acc: Math.round(st.acc * 100) / 100,
   };
   if (session.finishedAt !== null) p.finishedAt = Math.round(session.finishedAt);
+  if (final) p.final = true;
   return p;
 }
 
@@ -107,6 +110,16 @@ export function useRaceTyping({ text, durationMs, startAt, canRace, write }: Rac
     }, TICK_MS);
     return () => window.clearInterval(id);
   }, [session]);
+
+  // the final write right at the end time (the 100 ms tick may be slowed down in a background tab)
+  useEffect(() => {
+    if (!session) return;
+    const wait = Math.max(0, startAt + durationMs - serverNow()) + 20;
+    const id = window.setTimeout(() => {
+      if (session.isOver(serverNow())) sendRef.current(true);
+    }, wait);
+    return () => window.clearTimeout(id);
+  }, [session, startAt, durationMs]);
 
   useTypingKeys(
     {

@@ -10,8 +10,8 @@ export const ROOM_TTL_MS = 60 * 60 * 1000;
 export const COUNTDOWN_MS = 3000;
 /** Auto-start this long after everyone is ready. */
 export const AUTO_START_MS = 3000;
-/** The host writes results when everyone finished, or this long after the end. */
-export const RESULTS_GRACE_MS = 1500;
+/** The host writes results as soon as every racer's final write is in; this long after the end at the latest. */
+export const RESULTS_GRACE_MS = 2500;
 export const FRIEND_DURATIONS = [15, 30, 60, 120] as const;
 export type FriendDuration = (typeof FRIEND_DURATIONS)[number];
 
@@ -50,6 +50,8 @@ export interface RoomProgress {
   wpm: number;
   acc: number;
   finishedAt: number | null;
+  /** the racer's last write arrived */
+  final: boolean;
 }
 
 export interface RoomResult {
@@ -198,6 +200,7 @@ export function parseRoom(code: string, raw: unknown): Room | null {
         wpm: num(p.wpm),
         acc: num(p.acc, 100),
         finishedAt: typeof p.finishedAt === 'number' ? p.finishedAt : null,
+        final: p.final === true,
       });
     }
   }
@@ -307,12 +310,15 @@ export function racers(room: Room): RoomProgress[] {
   return room.progress.filter((p) => p.race === room.raceNo && room.raceNo > 0);
 }
 
-/** Race over: everyone finished, or the time (plus grace) ran out. */
+/**
+ * Race over: every racer sent their final write (finished the text, or time up), or the time plus
+ * grace ran out (someone dropped out and will never send it).
+ */
 export function raceIsOver(room: Room, now: number): boolean {
   if (room.phase !== 'countdown' && room.phase !== 'running') return false;
   if (now >= room.endAt + RESULTS_GRACE_MS) return true;
   const list = racers(room);
-  return now >= room.startAt && list.length > 0 && list.every((p) => p.finishedAt !== null);
+  return now >= room.startAt && list.length > 0 && list.every((p) => p.final || p.finishedAt !== null);
 }
 
 /** Live order during the race: most right characters first, then fewer wrong ones. */

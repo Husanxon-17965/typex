@@ -14,6 +14,7 @@ import type { Live } from '../../cup/live';
 import { changeCup, loadCupMatch } from '../../realtime/cups';
 import { Button, Ring } from '../../ui';
 import './DrawModal.css';
+import { reportError } from './ErrorToast';
 
 interface DrawModalProps {
   cup: Cup;
@@ -39,6 +40,19 @@ export function DrawModal({ cup, round, live, onClose, onLoaded }: DrawModalProp
     dialogRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      // keep Tab inside the dialog
+      const items = Array.from(dialogRef.current.querySelectorAll<HTMLElement>('button:not(:disabled)'));
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -57,7 +71,8 @@ export function DrawModal({ cup, round, live, onClose, onLoaded }: DrawModalProp
       } else {
         onClose();
       }
-    } catch {
+    } catch (err) {
+      reportError(err);
       setBusy(false);
     }
   }

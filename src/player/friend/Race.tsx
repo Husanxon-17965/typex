@@ -12,6 +12,7 @@ import {
 } from '../../rooms/room';
 import { BarProgress, Logo, Stage, cx } from '../../ui';
 import { RaceText, type OtherCaret } from '../components/RaceText';
+import { useCountdownBeeps } from '../components/useCountdownBeeps';
 import { FocusOverlay, TypingInput, useRaceTyping } from '../components/useRaceTyping';
 import { DIFFICULTY_LABEL } from '../solo/labels';
 
@@ -35,6 +36,7 @@ export function Race({ room, uid }: { room: Room; uid: string }) {
     write: (p) => void writeProgress(room.code, uid, { race: room.raceNo, ...p }).catch(() => undefined),
   });
   const { session, now, started } = race;
+  useCountdownBeeps(room.startAt, !!session);
 
   // lanes: my numbers come from the local session (instant), the others' from the database
   const mine = session
@@ -42,7 +44,7 @@ export function Race({ room, uid }: { room: Room; uid: string }) {
     : null;
   const list: RoomProgress[] = racers(room).map((p) => (p.uid === uid && mine ? { ...p, ...mine } : p));
   if (mine && !list.some((p) => p.uid === uid)) {
-    list.push({ uid, race: room.raceNo, keys: 0, goodKeys: 0, finishedAt: null, ...mine });
+    list.push({ uid, race: room.raceNo, keys: 0, goodKeys: 0, finishedAt: null, final: false, ...mine });
   }
   const ordered = liveOrder(list);
   const others: OtherCaret[] = list

@@ -19,3 +19,4 @@ export { Sidebar } from './Sidebar';
 export type { SidebarItem } from './Sidebar';
 export { Stage, STAGE_H, STAGE_W, fitScale } from './Stage';
 export { ConnectionBanner } from './ConnectionBanner';
+export { Confetti } from './Confetti';

@@ -143,7 +143,7 @@ describe('live', () => {
   });
   it('a station writes only its own progress', async () => {
     await assertSucceeds(db('lap1').ref('live/progress/A').set(progress));
-    await assertSucceeds(db('lap1').ref('live/progress/A').set({ ...progress, race: 3, pos: 11, finishedAt: 9 }));
+    await assertSucceeds(db('lap1').ref('live/progress/A').set({ ...progress, race: 3, pos: 11, finishedAt: 9, final: true }));
     await assertFails(db('lap1').ref('live/progress/B').set(progress));
     await assertFails(db('eve').ref('live/progress/A').set(progress));
     await assertFails(db('lap1').ref('live/progress/A').set({ ...progress, acc: 140 }));
@@ -240,7 +240,7 @@ describe('rooms', () => {
     await seed('rooms/K7P2/players/p1', player('Ali', 1));
     await assertSucceeds(db('p1').ref('rooms/K7P2/progress/p1').set({ correct: 3, keys: 4 }));
     await assertSucceeds(
-      db('p1').ref('rooms/K7P2/progress/p1').set({ race: 1, correct: 3, pos: 4, keys: 5, goodKeys: 4, wpm: 40, acc: 80 }),
+      db('p1').ref('rooms/K7P2/progress/p1').set({ race: 1, correct: 3, pos: 4, keys: 5, goodKeys: 4, wpm: 40, acc: 80, final: true }),
     );
     await assertFails(db('p1').ref('rooms/K7P2/progress/p1').set({ correct: 3, keys: 4, cheat: true }));
     await assertFails(db('p1').ref('rooms/K7P2/progress/h').set({ correct: 3, keys: 4 }));

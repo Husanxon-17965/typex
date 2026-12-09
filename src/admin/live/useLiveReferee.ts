@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { duelIsOver, duelResults, type Live } from '../../cup/live';
 import { serverNow } from '../../firebase/clock';
 import { logMatchStarted, recordCupResult } from '../../realtime/cups';
-import { publishDuelResults, setLivePhase } from '../../realtime/live';
+import { publishDuelResults, setLiveChampion, setLivePhase } from '../../realtime/live';
 import { markTestDuelPlayed } from '../../realtime/stations';
 
 const TICK_MS = 250;
@@ -18,31 +18,55 @@ export function useLiveReferee(live: Live | null): void {
   liveRef.current = live;
   const done = useRef({ running: 0, results: 0 });
 
+  const tick = () => {
+    const l = liveRef.current;
+    if (!l || l.runId === 0) return;
+    const now = serverNow();
+    // keyed by startAt: unique per start
+    if (l.phase === 'countdown' && now >= l.startAt && done.current.running !== l.startAt) {
+      done.current.running = l.startAt;
+      void setLivePhase('running')
+        .then(() => logMatchStarted(l))
+        .catch(() => {
+          done.current.running = 0;
+        });
+    }
+    if (duelIsOver(l, now) && done.current.results !== l.startAt) {
+      done.current.results = l.startAt;
+      void publish(l).catch(() => {
+        done.current.results = 0;
+      });
+    }
+  };
+  const tickRef = useRef(tick);
+  tickRef.current = tick;
+
+  // on every change of the duel (final writes arrive → results at once) and as a fallback timer
   useEffect(() => {
-    const id = window.setInterval(() => {
-      const l = liveRef.current;
-      if (!l || l.runId === 0) return;
-      const now = serverNow();
-      // keyed by startAt: unique per start (runId starts at 1 again for every newly loaded duel)
-      if (l.phase === 'countdown' && now >= l.startAt && done.current.running !== l.startAt) {
-        done.current.running = l.startAt;
-        void setLivePhase('running')
-          .then(() => logMatchStarted(l))
-          .catch(() => {
-            done.current.running = 0;
-          });
-      }
-      if (duelIsOver(l, now) && done.current.results !== l.startAt) {
-        done.current.results = l.startAt;
-        const res = duelResults(l);
-        void (l.mode === 'cup' ? recordCupResult(l, res) : Promise.resolve(null))
-          .then((champion) => publishDuelResults(res, champion))
-          .then(() => (l.mode === 'test' ? markTestDuelPlayed() : undefined))
-          .catch(() => {
-            done.current.results = 0;
-          });
-      }
-    }, TICK_MS);
+    tickRef.current();
+  }, [live]);
+  useEffect(() => {
+    const id = window.setInterval(() => tickRef.current(), TICK_MS);
     return () => window.clearInterval(id);
   }, []);
+}
+
+/**
+ * Results to the laptops as fast as possible. A cup final records into the bracket first (the
+ * champion comes from it); other duels show the result first and update the bracket after.
+ */
+async function publish(l: Live): Promise<void> {
+  const res = duelResults(l);
+  if (l.mode === 'test') {
+    await publishDuelResults(res);
+    await markTestDuelPlayed();
+    return;
+  }
+  if (l.road.length <= 1) {
+    await publishDuelResults(res, await recordCupResult(l, res));
+    return;
+  }
+  await publishDuelResults(res);
+  const champion = await recordCupResult(l, res);
+  if (champion) await setLiveChampion(champion); // rare: only one player left after an early round
 }

@@ -180,6 +180,7 @@ export interface ProgressWrite {
   wpm: number;
   acc: number;
   finishedAt?: number;
+  final?: boolean;
 }
 
 export async function writeProgress(code: string, uid: string, p: ProgressWrite): Promise<void> {

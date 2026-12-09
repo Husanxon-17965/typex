@@ -31,6 +31,7 @@ export interface LiveProgressWrite {
   wpm: number;
   acc: number;
   finishedAt?: number;
+  final?: boolean;
 }
 
 /** Station: its own progress (max 5/s + a final write). */
@@ -102,4 +103,9 @@ export async function clearLive(): Promise<void> {
 /** Admin: the final results (phase → results), with the champion after a cup final. */
 export async function publishDuelResults(results: DuelResults, champion: ChampionInfo | null = null): Promise<void> {
   await update(liveRef(), { phase: 'results', results, champion });
+}
+
+/** Admin: show the champion screen on both laptops. */
+export async function setLiveChampion(champion: ChampionInfo): Promise<void> {
+  await set(liveRef('champion'), champion);
 }
