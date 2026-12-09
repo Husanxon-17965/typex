@@ -1,8 +1,6 @@
 import type { CSSProperties } from 'react';
 import { cx } from './cx';
-
-/** Transparent-background logo (generated from the original), so glows follow its shape. */
-export const LOGO_URL = `${import.meta.env.BASE_URL}dayx-logo-alpha.png`;
+import { logoFile, useTheme } from './theme';
 
 interface LogoProps {
   size?: number;
@@ -14,10 +12,12 @@ interface LogoProps {
   style?: CSSProperties;
 }
 
+/** Transparent-background logo (generated from the original), so glows follow its shape. Follows the theme. */
 export function Logo({ size = 44, decorative, glow, className, style }: LogoProps) {
+  const theme = useTheme();
   return (
     <img
-      src={LOGO_URL}
+      src={`${import.meta.env.BASE_URL}${logoFile(theme, true)}`}
       width={size}
       height={size}
       alt={decorative ? '' : 'IT Community DAY X'}

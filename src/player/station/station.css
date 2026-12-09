@@ -20,7 +20,7 @@
 .station__glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 25% 40%, rgba(143, 75, 255, 0.16), transparent 55%);
+  background: radial-gradient(ellipse at 25% 40%, rgb(var(--purple-rgb) / 0.16), transparent 55%);
 }
 .station-top {
   position: absolute;
@@ -74,11 +74,11 @@
   font-size: 14px;
 }
 .cup-top__chip--A {
-  border: 1px solid rgba(43, 228, 243, 0.5);
+  border: 1px solid rgb(var(--cyan-rgb) / 0.5);
   color: var(--cyan);
 }
 .cup-top__chip--B {
-  border: 1px solid rgba(143, 75, 255, 0.6);
+  border: 1px solid rgb(var(--purple-rgb) / 0.6);
   color: var(--purple-text);
 }
 .cup-top__dot {
@@ -182,11 +182,11 @@
 }
 .seat-pick--A.seat-pick--on {
   border-color: var(--cyan);
-  background: rgba(43, 228, 243, 0.08);
+  background: rgb(var(--cyan-rgb) / 0.08);
 }
 .seat-pick--B.seat-pick--on {
   border-color: var(--purple);
-  background: rgba(143, 75, 255, 0.1);
+  background: rgb(var(--purple-rgb) / 0.1);
 }
 .seat-pick__letter {
   font-weight: 900;
@@ -240,8 +240,8 @@
   filter: brightness(1.08);
 }
 .connect__go:disabled {
-  background: #2a1f4a;
-  color: #9b8cc4;
+  background: var(--purple-dim);
+  color: var(--purple-dim-text);
   cursor: default;
 }
 .connect-help {
@@ -276,8 +276,8 @@
 .connect-help__tip {
   padding: 16px;
   border-radius: 16px;
-  background: rgba(22, 169, 156, 0.1);
-  border: 1px solid rgba(22, 169, 156, 0.5);
+  background: rgb(var(--teal-rgb) / 0.1);
+  border: 1px solid rgb(var(--teal-rgb) / 0.5);
   font-size: 15px;
   line-height: 1.5;
   color: var(--ice);
@@ -441,16 +441,16 @@
   right: 0;
 }
 .duel-ready__glow--left.duel-ready__glow--A {
-  background: radial-gradient(ellipse at 30% 35%, rgba(43, 228, 243, 0.16), transparent 60%);
+  background: radial-gradient(ellipse at 30% 35%, rgb(var(--cyan-rgb) / 0.16), transparent 60%);
 }
 .duel-ready__glow--right.duel-ready__glow--B {
-  background: radial-gradient(ellipse at 70% 35%, rgba(143, 75, 255, 0.2), transparent 60%);
+  background: radial-gradient(ellipse at 70% 35%, rgb(var(--purple-rgb) / 0.2), transparent 60%);
 }
 .duel-ready__glow--left.duel-ready__glow--B {
-  background: radial-gradient(ellipse at 30% 35%, rgba(143, 75, 255, 0.2), transparent 60%);
+  background: radial-gradient(ellipse at 30% 35%, rgb(var(--purple-rgb) / 0.2), transparent 60%);
 }
 .duel-ready__glow--right.duel-ready__glow--A {
-  background: radial-gradient(ellipse at 70% 35%, rgba(43, 228, 243, 0.16), transparent 60%);
+  background: radial-gradient(ellipse at 70% 35%, rgb(var(--cyan-rgb) / 0.16), transparent 60%);
 }
 .duel-ready__label {
   position: absolute;
@@ -592,7 +592,7 @@
 }
 .road__step--now {
   border: 2px solid var(--cyan);
-  background: rgba(43, 228, 243, 0.08);
+  background: rgb(var(--cyan-rgb) / 0.08);
   padding: 15px;
 }
 .road__tag {
@@ -617,7 +617,7 @@
 .countdown__glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(43, 228, 243, 0.14), transparent 40%);
+  background: radial-gradient(circle at 50% 50%, rgb(var(--cyan-rgb) / 0.14), transparent 40%);
 }
 .countdown__ring {
   position: absolute;
@@ -646,7 +646,7 @@
   font-stretch: 70%;
   font-size: 330px;
   line-height: 0.85;
-  text-shadow: 0 0 80px rgba(43, 228, 243, 0.6);
+  text-shadow: 0 0 80px rgb(var(--cyan-rgb) / 0.6);
 }
 .countdown__sub {
   font-size: 16px;
@@ -894,11 +894,11 @@
 }
 .score-card--win-cyan {
   border-color: var(--cyan);
-  background: rgba(43, 228, 243, 0.08);
+  background: rgb(var(--cyan-rgb) / 0.08);
 }
 .score-card--win-purple {
   border-color: var(--purple);
-  background: rgba(143, 75, 255, 0.1);
+  background: rgb(var(--purple-rgb) / 0.1);
 }
 .score-card__head {
   display: flex;
@@ -989,7 +989,7 @@
 .gg__glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 25%, rgba(143, 75, 255, 0.22), transparent 55%);
+  background: radial-gradient(ellipse at 50% 25%, rgb(var(--purple-rgb) / 0.22), transparent 55%);
 }
 .gg__decor {
   position: absolute;
@@ -1080,8 +1080,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 30%, rgba(43, 228, 243, 0.18), transparent 45%),
-    radial-gradient(circle at 50% 95%, rgba(143, 75, 255, 0.22), transparent 45%);
+    radial-gradient(circle at 50% 30%, rgb(var(--cyan-rgb) / 0.18), transparent 45%),
+    radial-gradient(circle at 50% 95%, rgb(var(--purple-rgb) / 0.22), transparent 45%);
 }
 .champ__ring {
   position: absolute;
@@ -1138,7 +1138,7 @@
 }
 .champ__step--final {
   border-color: var(--cyan);
-  background: rgba(43, 228, 243, 0.08);
+  background: rgb(var(--cyan-rgb) / 0.08);
 }
 .champ__round {
   font-size: 12px;

@@ -70,7 +70,7 @@
 }
 .diff-card--on,
 .diff-card--on:hover {
-  background: rgba(43, 228, 243, 0.1);
+  background: rgb(var(--cyan-rgb) / 0.1);
   border-color: var(--cyan);
 }
 .diff-card__head {

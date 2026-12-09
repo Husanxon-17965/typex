@@ -6,8 +6,8 @@
 }
 .st-code {
   border-radius: 24px;
-  border: 1px solid rgba(143, 75, 255, 0.6);
-  background: linear-gradient(160deg, rgba(143, 75, 255, 0.18), rgba(143, 75, 255, 0.02));
+  border: 1px solid rgb(var(--purple-rgb) / 0.6);
+  background: linear-gradient(160deg, rgb(var(--purple-rgb) / 0.18), rgb(var(--purple-rgb) / 0.02));
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -92,7 +92,7 @@
   font-weight: 800;
 }
 .st-pill--on {
-  background: rgba(22, 169, 156, 0.18);
+  background: rgb(var(--teal-rgb) / 0.18);
   color: var(--teal-text);
 }
 .st-pill--off {

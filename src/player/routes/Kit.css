@@ -130,7 +130,7 @@
   gap: 4px;
 }
 .kit-match__row--win {
-  background: rgba(43, 228, 243, 0.1);
+  background: rgb(var(--cyan-rgb) / 0.1);
   color: var(--cyan);
   font-weight: 800;
 }

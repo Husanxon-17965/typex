@@ -15,6 +15,7 @@ export const ADMIN_NAV: ReadonlyArray<SidebarItem> = [
   { to: '/cups/new', label: 'Cups' },
   { to: '/bracket', label: 'Bracket' },
   { to: '/live', label: 'Live match' },
+  { to: '/settings', label: 'Settings' },
 ];
 
 function SignedIn() {

@@ -1,6 +1,13 @@
 import { useEffect, useRef } from 'react';
 
-const COLORS = ['#2BE4F3', '#8F4BFF', '#16A99C', '#CFF7FF', '#F2FBFF'];
+/** Theme tokens the pieces take their colours from (read when the burst starts). */
+const COLOR_TOKENS = ['--cyan', '--purple', '--teal', '--ice', '--text'];
+const FALLBACK = '#2BE4F3';
+
+function themeColors(): string[] {
+  const style = getComputedStyle(document.documentElement);
+  return COLOR_TOKENS.map((t) => style.getPropertyValue(t).trim() || FALLBACK);
+}
 const DURATION_MS = 3200;
 
 interface Piece {
@@ -32,6 +39,7 @@ export function Confetti({ pieces = 160 }: { pieces?: number }) {
     canvas.height = h * dpr;
     g.scale(dpr, dpr);
 
+    const colors = themeColors();
     // two cannons from the bottom corners plus a shower from the top
     const list: Piece[] = Array.from({ length: pieces }, (_, i) => {
       const side = i % 3;
@@ -48,7 +56,7 @@ export function Confetti({ pieces = 160 }: { pieces?: number }) {
         vr: (Math.random() - 0.5) * 0.3,
         w: 6 + Math.random() * 6,
         h: 4 + Math.random() * 8,
-        color: COLORS[i % COLORS.length] ?? '#2BE4F3',
+        color: colors[i % colors.length] ?? FALLBACK,
       };
     });
 

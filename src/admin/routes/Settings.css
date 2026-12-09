@@ -1,0 +1,65 @@
+/* Admin Settings: brand theme switch. Same card language as Stations (screen 17). */
+.set-intro {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-2);
+  max-width: 720px;
+}
+.set-themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 360px));
+  gap: 16px;
+}
+.set-theme {
+  border-radius: 24px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.set-theme--live {
+  border-color: var(--cyan);
+  box-shadow: 0 0 32px rgb(var(--cyan-rgb) / 0.16);
+}
+.set-theme__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.set-theme__logo {
+  flex: none;
+}
+.set-theme__name {
+  font-weight: 900;
+  font-stretch: 70%;
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.set-theme__live {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+}
+.set-theme__swatches {
+  display: flex;
+  gap: 8px;
+}
+.set-theme__swatches span {
+  flex: 1;
+  height: 28px;
+  border-radius: 8px;
+}
+.set-theme__text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  flex: 1;
+}
+.set-theme .btn {
+  justify-content: center;
+}

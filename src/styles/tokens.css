@@ -1,8 +1,16 @@
-/* TYPE X design tokens (from design/README.md + style kit 22). */
+/* TYPE X design tokens (from design/README.md + style kit 22).
+ *
+ * Two colour themes, switched from the admin panel (Settings → Brand theme):
+ * - brand   – the new DAY X brand (cyan / purple), the design as drawn. Secret until the reveal.
+ * - classic – the old green / white look, shown until the reveal.
+ * The theme is the `data-theme` attribute on <html> (src/ui/theme.ts); classic is the default.
+ * Every colour in the app comes from here: for a translucent tint use `rgb(var(--cyan-rgb) / 0.2)`.
+ */
 :root {
   /* surfaces */
   --night: #000000;
   --panel: #05070c;
+  --panel-rgb: 5 7 12;
   --panel-2: #0a0d14;
   --sidebar: #04060a;
   --line: #1c2230;
@@ -12,13 +20,24 @@
 
   /* brand */
   --cyan: #2be4f3;
+  --cyan-rgb: 43 228 243;
   --on-cyan: #00141a;
+  --on-cyan-rgb: 0 20 26;
+  --cyan-dim: #12303a;
+  --cyan-dim-text: #6fafba;
   --ice: #cff7ff;
+  --ice-rgb: 207 247 255;
   --purple: #8f4bff;
+  --purple-rgb: 143 75 255;
   --purple-text: #a979ff;
+  --purple-text-rgb: 169 121 255;
   --purple-ice: #e6d9ff;
+  --purple-dim: #2a1f4a;
+  --purple-dim-text: #9b8cc4;
   --teal: #16a99c;
+  --teal-rgb: 22 169 156;
   --teal-text: #2fd3c2;
+  --teal-text-rgb: 47 211 194;
   --on-teal: #001a17;
   --alert: #ff4d6d;
   --alert-text: #ff8da1;
@@ -49,12 +68,55 @@
 
   /* segmented ring from the logo */
   --ring-gradient: conic-gradient(
-    transparent 0, #8f4bff 0.15%, #8f4bff 8.85%, transparent 9.15% 10.85%,
-    #2be4f3 11.15% 26.85%, transparent 27.15% 28.85%,
-    #cff7ff 29.15% 36.85%, transparent 37.15% 38.85%,
-    #16a99c 39.15% 50.85%, transparent 51.15% 52.85%,
-    #2be4f3 53.15% 69.85%, transparent 70.15% 71.85%,
-    #8f4bff 72.15% 83.85%, transparent 84.15% 85.85%,
-    #cff7ff 86.15% 97.85%, transparent 98.15%
+    transparent 0, var(--purple) 0.15%, var(--purple) 8.85%, transparent 9.15% 10.85%,
+    var(--cyan) 11.15% 26.85%, transparent 27.15% 28.85%,
+    var(--ice) 29.15% 36.85%, transparent 37.15% 38.85%,
+    var(--teal) 39.15% 50.85%, transparent 51.15% 52.85%,
+    var(--cyan) 53.15% 69.85%, transparent 70.15% 71.85%,
+    var(--purple) 72.15% 83.85%, transparent 84.15% 85.85%,
+    var(--ice) 86.15% 97.85%, transparent 98.15%
   );
+}
+
+/* Classic: the old green / white look. Same roles as above, so every screen keeps its contrast. */
+:root[data-theme='classic'] {
+  --panel: #050a07;
+  --panel-rgb: 5 10 7;
+  --panel-2: #0a110c;
+  --sidebar: #040805;
+  --line: #1a2620;
+  --line-2: #28382f;
+  --bar-empty: #101812;
+  --grid: #131d17;
+
+  /* cyan → bright green (main accent) */
+  --cyan: #3ee07f;
+  --cyan-rgb: 62 224 127;
+  --on-cyan: #00190b;
+  --on-cyan-rgb: 0 25 11;
+  --cyan-dim: #123a22;
+  --cyan-dim-text: #6fba8a;
+  /* ice → mint white */
+  --ice: #e3ffec;
+  --ice-rgb: 227 255 236;
+  /* purple → deep forest green (white text on it), lime for its text tone */
+  --purple: #178a4e;
+  --purple-rgb: 23 138 78;
+  --purple-text: #a6ec7a;
+  --purple-text-rgb: 166 236 122;
+  --purple-ice: #e9fbdc;
+  --purple-dim: #12301f;
+  --purple-dim-text: #79b892;
+  /* teal → sea green */
+  --teal: #0fa868;
+  --teal-rgb: 15 168 104;
+  --teal-text: #3fdc94;
+  --teal-text-rgb: 63 220 148;
+  --on-teal: #001a0d;
+
+  --text: #f2fff6;
+  --text-2: #c6d6cb;
+  --muted: #8a9a8f;
+  --faint: #5e6d63;
+  --upcoming: #3f4d44;
 }

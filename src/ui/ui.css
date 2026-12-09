@@ -149,12 +149,12 @@
 }
 
 .btn--glow {
-  box-shadow: 0 0 48px rgba(43, 228, 243, 0.35);
+  box-shadow: 0 0 48px rgb(var(--cyan-rgb) / 0.35);
 }
 
 .btn--solid:disabled {
-  background: #12303a;
-  --btn-fg: #6fafba;
+  background: var(--cyan-dim);
+  --btn-fg: var(--cyan-dim-text);
 }
 .btn--outline:disabled {
   border-color: var(--line-2);
@@ -174,7 +174,7 @@
   color: var(--muted);
 }
 .kbd--on-primary {
-  border-color: rgba(0, 20, 26, 0.4);
+  border-color: rgb(var(--on-cyan-rgb) / 0.4);
   color: inherit;
   padding: 4px 8px;
 }
@@ -204,15 +204,15 @@
   font-weight: 400;
 }
 .chip--cyan {
-  border-color: rgba(43, 228, 243, 0.5);
+  border-color: rgb(var(--cyan-rgb) / 0.5);
   color: var(--cyan);
 }
 .chip--purple {
-  border-color: rgba(143, 75, 255, 0.6);
+  border-color: rgb(var(--purple-rgb) / 0.6);
   color: var(--purple-text);
 }
 .chip--teal {
-  border-color: rgba(22, 169, 156, 0.6);
+  border-color: rgb(var(--teal-rgb) / 0.6);
   color: var(--teal-text);
 }
 .chip--alert {
@@ -272,16 +272,16 @@
   border-color: var(--line-2);
 }
 .panel--cyan {
-  border-color: rgba(43, 228, 243, 0.45);
-  background: linear-gradient(160deg, rgba(43, 228, 243, 0.14), rgba(43, 228, 243, 0.02) 60%);
+  border-color: rgb(var(--cyan-rgb) / 0.45);
+  background: linear-gradient(160deg, rgb(var(--cyan-rgb) / 0.14), rgb(var(--cyan-rgb) / 0.02) 60%);
 }
 .panel--teal {
-  border-color: rgba(22, 169, 156, 0.6);
-  background: linear-gradient(160deg, rgba(22, 169, 156, 0.18), rgba(22, 169, 156, 0.02) 60%);
+  border-color: rgb(var(--teal-rgb) / 0.6);
+  background: linear-gradient(160deg, rgb(var(--teal-rgb) / 0.18), rgb(var(--teal-rgb) / 0.02) 60%);
 }
 .panel--purple {
-  border-color: rgba(143, 75, 255, 0.55);
-  background: linear-gradient(160deg, rgba(143, 75, 255, 0.18), rgba(143, 75, 255, 0.02) 60%);
+  border-color: rgb(var(--purple-rgb) / 0.55);
+  background: linear-gradient(160deg, rgb(var(--purple-rgb) / 0.18), rgb(var(--purple-rgb) / 0.02) 60%);
 }
 
 /* ---------- Logo ---------- */
@@ -290,7 +290,7 @@
   flex-shrink: 0;
 }
 .logo--glow {
-  filter: drop-shadow(0 0 6px rgba(43, 228, 243, 0.45)) drop-shadow(0 0 14px rgba(143, 75, 255, 0.25));
+  filter: drop-shadow(0 0 6px rgb(var(--cyan-rgb) / 0.45)) drop-shadow(0 0 14px rgb(var(--purple-rgb) / 0.25));
 }
 .logo--shine {
   animation: logo-shine 5s ease-in-out infinite;
@@ -298,10 +298,10 @@
 @keyframes logo-shine {
   0%,
   100% {
-    filter: drop-shadow(0 0 14px rgba(43, 228, 243, 0.3)) drop-shadow(0 0 34px rgba(143, 75, 255, 0.18));
+    filter: drop-shadow(0 0 14px rgb(var(--cyan-rgb) / 0.3)) drop-shadow(0 0 34px rgb(var(--purple-rgb) / 0.18));
   }
   50% {
-    filter: drop-shadow(0 0 24px rgba(43, 228, 243, 0.55)) drop-shadow(0 0 60px rgba(143, 75, 255, 0.35));
+    filter: drop-shadow(0 0 24px rgb(var(--cyan-rgb) / 0.55)) drop-shadow(0 0 60px rgb(var(--purple-rgb) / 0.35));
   }
 }
 
@@ -504,7 +504,7 @@
 }
 .sidebar__link--on,
 .sidebar__link--on:hover {
-  background: rgba(43, 228, 243, 0.1);
+  background: rgb(var(--cyan-rgb) / 0.1);
   color: var(--cyan);
   font-weight: 700;
 }
@@ -602,7 +602,7 @@ button.back-pill {
   height: 34px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: rgba(5, 7, 12, 0.8);
+  background: rgb(var(--panel-rgb) / 0.8);
   color: var(--muted);
   display: flex;
   align-items: center;

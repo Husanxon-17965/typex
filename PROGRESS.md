@@ -49,3 +49,8 @@ Tick items as they are finished (`- [x]`). Claude: update this file at the end o
 - [x] GitHub Actions → Pages (`.github/workflows/deploy.yml`: test, build, deploy; rules tests as a separate job)
 - [x] README: Firebase setup steps + event-day checklist
 - [x] Final rules, clean build (deploying the rules to the real project: README §2 step 8, needs the user's Firebase login)
+
+## Extra – Brand theme switch (before the brand reveal)
+- [x] Two colour themes in `tokens.css`: classic (old green/white, default) and brand (new cyan/purple)
+- [x] Green copies of the logo (`public/*-classic.png`), logo + favicon follow the theme
+- [x] Admin → Settings → one button switches every screen (REST poll every 5 s, `theme` node in the rules)

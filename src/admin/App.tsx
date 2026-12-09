@@ -4,6 +4,7 @@ import { Bracket } from './routes/Bracket';
 import { LiveMatch } from './routes/LiveMatch';
 import { Login } from './routes/Login';
 import { NewCup } from './routes/NewCup';
+import { Settings } from './routes/Settings';
 import { Stations } from './routes/Stations';
 import { AdminSessionProvider } from './session';
 
@@ -17,6 +18,7 @@ export function AdminRoutes() {
         <Route path="/cups/new" element={<NewCup />} />
         <Route path="/bracket" element={<Bracket />} />
         <Route path="/live" element={<LiveMatch />} />
+        <Route path="/settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<Navigate to="/stations" replace />} />
     </Routes>

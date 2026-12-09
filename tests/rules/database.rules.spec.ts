@@ -77,6 +77,22 @@ describe('config', () => {
   });
 });
 
+describe('theme', () => {
+  it('anyone reads it, even signed out (the REST poll)', async () => {
+    await seed('theme', 'classic');
+    await assertSucceeds(anon().ref('theme').get());
+    await assertSucceeds(db('eve').ref('theme').get());
+  });
+  it('only admins set it, and only to a known theme', async () => {
+    await assertFails(db('eve').ref('theme').set('brand'));
+    await assertFails(anon().ref('theme').set('brand'));
+    await assertSucceeds(db('boss').ref('theme').set('brand'));
+    await assertSucceeds(db('boss').ref('theme').set('classic'));
+    await assertFails(db('boss').ref('theme').set('pink'));
+    await assertFails(db('boss').ref('theme').set(1));
+  });
+});
+
 describe('cupCodes', () => {
   it('can be read by exact code but not listed', async () => {
     await assertSucceeds(db('eve').ref(`cupCodes/${CODE}`).get());

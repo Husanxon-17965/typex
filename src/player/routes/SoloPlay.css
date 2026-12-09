@@ -48,7 +48,7 @@
   color: var(--cyan);
   min-width: 2ch;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 40px rgba(43, 228, 243, 0.3);
+  text-shadow: 0 0 40px rgb(var(--cyan-rgb) / 0.3);
 }
 .solo-play__live {
   display: flex;

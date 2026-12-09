@@ -34,13 +34,13 @@ export function SpeedChart({ samples, errors, totalSec }: SpeedChartProps) {
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="speed-chart" role="img" aria-label={label} preserveAspectRatio="none">
-      <g stroke="#141A26" strokeWidth="1">
+      <g style={{ stroke: 'var(--grid)' }} strokeWidth="1">
         {grid.map((g) => (
           <line key={g.v} x1={X0} y1={g.y} x2={X1} y2={g.y} />
         ))}
         <line x1={X0} y1={Y_BASE} x2={X1} y2={Y_BASE} />
       </g>
-      <g fill="#5D6578" fontSize="12" fontFamily="var(--font-ui)">
+      <g style={{ fill: 'var(--faint)' }} fontSize="12" fontFamily="var(--font-ui)">
         {grid.map((g) => (
           <text key={g.v} x={X0 - 8} y={g.y + 4} textAnchor="end">
             {g.v}
@@ -58,11 +58,11 @@ export function SpeedChart({ samples, errors, totalSec }: SpeedChartProps) {
       </g>
       {samples.length > 1 && (
         <>
-          <polyline fill="none" stroke="#8F4BFF" strokeWidth="2" strokeDasharray="5 5" points={pts('raw')} />
-          <polyline fill="none" stroke="#2BE4F3" strokeWidth="3" strokeLinejoin="round" points={pts('wpm')} />
+          <polyline fill="none" style={{ stroke: 'var(--purple)' }} strokeWidth="2" strokeDasharray="5 5" points={pts('raw')} />
+          <polyline fill="none" style={{ stroke: 'var(--cyan)' }} strokeWidth="3" strokeLinejoin="round" points={pts('wpm')} />
         </>
       )}
-      <g stroke="#FF4D6D" strokeWidth="2.5" strokeLinecap="round">
+      <g style={{ stroke: 'var(--alert)' }} strokeWidth="2.5" strokeLinecap="round">
         {errors.map((t, i) => {
           const cx = x(t);
           return <path key={i} d={`M${cx - 6} 182l12 12M${cx + 6} 182l-12 12`} />;
