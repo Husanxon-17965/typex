@@ -39,7 +39,7 @@ const COLOURS: Array<[string, string, string]> = [
   ['Upcoming', '--upcoming', 'race text ahead'],
 ];
 
-const ICONS: IconName[] = ['arrowRight', 'arrowLeft', 'check', 'plus', 'hash', 'refresh', 'clock', 'users', 'trophy', 'play', 'stop'];
+const ICONS: IconName[] = ['arrowRight', 'arrowLeft', 'check', 'plus', 'hash', 'refresh', 'clock', 'users', 'trophy', 'play', 'stop', 'star'];
 
 /** Hidden component gallery (#/kit). Mirrors design/screens/22-style-kit.png. */
 export function Kit() {

@@ -38,6 +38,13 @@ const PATHS = {
     </>
   ),
   // filled shapes
+  star: (
+    <path
+      d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.6l-5.3 2.9 1.1-5.9-4.4-4.1 6-.8z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
   play: <path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none" />,
   stop: <rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" stroke="none" />,
 } satisfies Record<string, ReactElement>;

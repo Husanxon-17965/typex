@@ -13,9 +13,9 @@ Tick items as they are finished (`- [x]`). Claude: update this file at the end o
 - [x] Home screen (01) matches the design
 
 ## Phase 2 – Engine + Solo
-- [ ] Typing engine (stop-on-error, normalisation, metrics, per-key timing) + tests
-- [ ] Text generator (seeded, easy/average/hard, EN/UZ) + tests
-- [ ] Solo setup (02), typing (03), result (04), ranks, ghost caret, localStorage
+- [x] Typing engine (stop-on-error, normalisation, metrics, per-key timing) + tests
+- [x] Text generator (seeded, easy/average/hard, EN/UZ) + tests
+- [x] Solo setup (02), typing (03), result (04), ranks, ghost caret, localStorage
 
 ## Phase 3 – Firebase layer
 - [ ] Firebase init + emulator switch, anonymous auth, admin login

@@ -1,0 +1,162 @@
+/* Screen 03 – design/html/03-solo-typing.html */
+.solo-play__timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: var(--panel-2);
+}
+.solo-play__timer > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+  transition: width 0.1s linear;
+}
+
+/* keeps keyboard focus; invisible */
+.solo-play__input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  border: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.solo-play__hud {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  top: calc(150px + var(--gy));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.solo-play__numbers {
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+}
+.solo-play__time {
+  font-weight: 900;
+  font-stretch: 70%;
+  font-size: 120px;
+  line-height: 0.8;
+  color: var(--cyan);
+  min-width: 2ch;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 40px rgba(43, 228, 243, 0.3);
+}
+.solo-play__live {
+  display: flex;
+  gap: 32px;
+  padding-bottom: 6px;
+}
+.solo-play__val {
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.solo-play__lbl {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.solo-play__chips {
+  display: flex;
+  gap: 8px;
+}
+
+.solo-play__hint {
+  position: absolute;
+  left: 120px;
+  top: calc(282px + var(--gy));
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.solo-play__text {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  top: calc(330px + var(--gy));
+  cursor: text;
+}
+.solo-play__focus {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--line-2);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(3px);
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.solo-play__legend {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  top: calc(626px + var(--gy));
+  display: flex;
+  gap: 28px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.solo-play__legend > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.legend-bar {
+  display: inline-block;
+  width: 3px;
+  height: 18px;
+}
+.legend-bar--cyan {
+  background: var(--cyan);
+}
+.legend-bar--purple {
+  background: var(--purple);
+}
+.legend-x {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: rgba(255, 77, 109, 0.25);
+  color: var(--alert-text);
+}
+
+.solo-play__keys {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 44px;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  font-size: 14px;
+  color: var(--faint);
+}
+.solo-play__logo {
+  position: absolute;
+  right: 40px;
+  bottom: 28px;
+  opacity: 0.55;
+}
+
+/* focus mode: extra UI fades away after the first key */
+.fades {
+  transition: opacity 0.4s;
+}
+.solo-play--focus .fades {
+  opacity: 0;
+}
+.solo-play--focus .solo-play__logo {
+  opacity: 0;
+}

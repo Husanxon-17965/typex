@@ -1,0 +1,95 @@
+/* Race text – design 03/07/13: JetBrains Mono 38px, line-height 64px. */
+.rt {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 38px;
+  line-height: 64px;
+  color: var(--upcoming);
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  user-select: none;
+  /* room above the first line for name tags */
+  padding-top: 0;
+}
+.rt-inner {
+  display: block;
+  transition: transform 0.18s ease-out;
+}
+.rt-typed {
+  color: var(--text);
+}
+.rt-next {
+  color: var(--upcoming);
+}
+.rt-current {
+  color: var(--upcoming);
+  border-radius: 4px;
+  transition: background-color 0.12s;
+}
+.rt-err {
+  background: rgba(255, 77, 109, 0.25);
+  color: var(--alert-text);
+}
+.rt-at {
+  position: relative;
+}
+.rt-caret {
+  position: absolute;
+  left: -2px;
+  top: 8px;
+  width: 3px;
+  height: 48px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.rt-caret--me {
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(43, 228, 243, 0.6);
+  z-index: 2;
+}
+.rt-caret--cyan {
+  background: var(--cyan);
+}
+.rt-caret--purple {
+  background: var(--purple);
+}
+.rt-caret--teal {
+  background: var(--teal);
+}
+.rt-caret--ice {
+  background: var(--ice);
+}
+.rt-caret--faint {
+  opacity: 0.8;
+}
+.rt-tag {
+  position: absolute;
+  left: -10px;
+  top: -22px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.rt-tag--cyan {
+  background: var(--cyan);
+  color: var(--on-cyan);
+}
+.rt-tag--purple {
+  background: var(--purple);
+  color: #fff;
+}
+.rt-tag--teal {
+  background: var(--teal);
+  color: var(--on-teal);
+}
+.rt-tag--ice {
+  background: var(--ice);
+  color: var(--on-cyan);
+}
