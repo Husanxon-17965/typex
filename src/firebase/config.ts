@@ -21,6 +21,9 @@ function str(env: Env, key: string): string {
   return typeof v === 'string' ? v.trim() : '';
 }
 
+/** Project id the emulators run as (package.json `emulators` and `seed`). */
+export const EMULATOR_PROJECT = 'demo-typex';
+
 /** The emulator database with the security rules applied: `<project>-default-rtdb`. */
 export function emulatorDatabaseUrl(projectId: string): string {
   return `http://127.0.0.1:9000/?ns=${projectId}-default-rtdb`;
@@ -37,15 +40,15 @@ export function readFirebaseEnv(env: Env = import.meta.env): FirebaseEnvConfig |
     appId: str(env, 'VITE_FIREBASE_APP_ID'),
   };
   if (useEmulators) {
-    // The emulators accept any values; fall back to the demo project. The database is always the
-    // project's default instance: the emulator applies database.rules.json only to that one (any
-    // other namespace would run without security rules).
-    const projectId = config.projectId || 'demo-typex';
+    // Always the demo project the emulators run as (`npm run emulators --project demo-typex`), even
+    // when .env.local holds the real project's values. The database is its default instance: the
+    // emulator applies database.rules.json only to that one (any other namespace has no rules).
+    const projectId = EMULATOR_PROJECT;
     return {
       useEmulators,
       config: {
         apiKey: config.apiKey || 'demo-key',
-        authDomain: config.authDomain || `${projectId}.firebaseapp.com`,
+        authDomain: `${projectId}.firebaseapp.com`,
         databaseURL: emulatorDatabaseUrl(projectId),
         projectId,
         appId: config.appId || 'demo-app',

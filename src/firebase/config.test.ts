@@ -28,8 +28,9 @@ describe('readFirebaseEnv', () => {
   it('emulator mode always uses the rules-protected default database', () => {
     const r = readFirebaseEnv({ VITE_USE_EMULATORS: 'true', VITE_FIREBASE_DATABASE_URL: 'http://127.0.0.1:9000/?ns=demo-typex' });
     expect(r?.config.databaseURL).toBe('http://127.0.0.1:9000/?ns=demo-typex-default-rtdb');
-    expect(readFirebaseEnv({ ...real, VITE_USE_EMULATORS: 'true' })?.config.databaseURL).toBe(
-      'http://127.0.0.1:9000/?ns=x-default-rtdb',
-    );
+    // real values left in .env.local: still the demo project the emulators run as
+    const r2 = readFirebaseEnv({ ...real, VITE_USE_EMULATORS: 'true' });
+    expect(r2?.config.projectId).toBe('demo-typex');
+    expect(r2?.config.databaseURL).toBe('http://127.0.0.1:9000/?ns=demo-typex-default-rtdb');
   });
 });
