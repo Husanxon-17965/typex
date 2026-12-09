@@ -84,8 +84,8 @@ export function generateText(opts: GenerateOptions, bank: Readonly<Record<Lang, 
       if (++empty > 1000) throw new Error('text list has no usable entries');
       continue;
     }
+    length += (parts.length > 0 ? 1 : 0) + p.length; // joining space + piece
     parts.push(p);
-    length += p.length + 1;
   }
   return parts.join(' ');
 }
