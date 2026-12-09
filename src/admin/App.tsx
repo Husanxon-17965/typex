@@ -1,12 +1,14 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AdminLayout } from './AdminLayout';
 import { Placeholder } from './routes/Placeholder';
+import { Login } from './routes/Login';
+import { AdminSessionProvider } from './session';
 
 export function AdminRoutes() {
   return (
     <Routes>
-      {/* Login (Phase 3) will guard everything inside AdminLayout. */}
-      <Route path="/login" element={<Navigate to="/stations" replace />} />
+      <Route path="/login" element={<Login />} />
+      {/* AdminLayout sends everyone who is not a signed-in admin to /login. */}
       <Route element={<AdminLayout />}>
         <Route
           path="/stations"
@@ -23,8 +25,10 @@ export function AdminRoutes() {
 
 export function App() {
   return (
-    <HashRouter>
-      <AdminRoutes />
-    </HashRouter>
+    <AdminSessionProvider>
+      <HashRouter>
+        <AdminRoutes />
+      </HashRouter>
+    </AdminSessionProvider>
   );
 }

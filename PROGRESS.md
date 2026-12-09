@@ -18,9 +18,9 @@ Tick items as they are finished (`- [x]`). Claude: update this file at the end o
 - [x] Solo setup (02), typing (03), result (04), ranks, ghost caret, localStorage
 
 ## Phase 3 – Firebase layer
-- [ ] Firebase init + emulator switch, anonymous auth, admin login
-- [ ] Server clock offset, presence, connection banner
-- [ ] Rules v1 + rules tests
+- [x] Firebase init + emulator switch, anonymous auth, admin login
+- [x] Server clock offset, presence, connection banner
+- [x] Rules v1 + rules tests
 
 ## Phase 4 – Friend match
 - [ ] Create / join / invite link, full room, cleanup of old rooms

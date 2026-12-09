@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Home } from './routes/Home';
 import { Kit } from './routes/Kit';
@@ -5,6 +6,10 @@ import { ComingSoon } from './routes/ComingSoon';
 import { SoloPlay } from './routes/SoloPlay';
 import { SoloResult } from './routes/SoloResult';
 import { SoloSetup } from './routes/SoloSetup';
+
+// Online screens load Firebase in their own chunk, so solo never downloads or starts it.
+const OnlineGate = lazy(() => import('./components/OnlineGate').then((m) => ({ default: m.OnlineGate })));
+const NetCheck = lazy(() => import('./routes/NetCheck').then((m) => ({ default: m.NetCheck })));
 
 export function PlayerRoutes() {
   return (
@@ -14,9 +19,19 @@ export function PlayerRoutes() {
       <Route path="/solo" element={<SoloSetup />} />
       <Route path="/solo/play" element={<SoloPlay />} />
       <Route path="/solo/result" element={<SoloResult />} />
-      <Route path="/friend" element={<ComingSoon title="Friend match" phase={4} />} />
-      <Route path="/room/:code" element={<ComingSoon title="Friend room" phase={4} />} />
-      <Route path="/station" element={<ComingSoon title="Cup station" phase={5} />} />
+      {/* Online screens: anonymous sign-in, clock sync, presence, connection banner. */}
+      <Route
+        element={
+          <Suspense fallback={null}>
+            <OnlineGate />
+          </Suspense>
+        }
+      >
+        <Route path="/friend" element={<ComingSoon title="Friend match" phase={4} />} />
+        <Route path="/room/:code" element={<ComingSoon title="Friend room" phase={4} />} />
+        <Route path="/station" element={<ComingSoon title="Cup station" phase={5} />} />
+        <Route path="/net" element={<NetCheck />} />
+      </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

@@ -1,0 +1,55 @@
+.net__head {
+  position: absolute;
+  left: 64px;
+  top: 112px;
+}
+.net__title {
+  font-size: 88px;
+  margin-top: 8px;
+}
+.net__grid {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  top: 300px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.net__panel {
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 20px;
+}
+.net__label {
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+}
+.net__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.net__mono {
+  font-family: var(--font-mono);
+  color: var(--text-2);
+}
+.net__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 380px;
+  overflow: auto;
+}
+.net__you {
+  font-size: 13px;
+  color: var(--cyan);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}

@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
-    "emulators": "firebase emulators:start --project demo-typex"
+    "emulators": "firebase emulators:start --project demo-typex",
+    "test:rules": "firebase emulators:exec --only database --project demo-typex \"vitest run --config vitest.rules.config.ts\"",
+    "seed": "node scripts/seed-emulator.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

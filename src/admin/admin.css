@@ -85,3 +85,17 @@
     gap: 16px;
   }
 }
+.admin__signout {
+  display: block;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.admin__signout:hover {
+  color: var(--text);
+}
